@@ -1,35 +1,27 @@
-# Bx Launcher — Roadmap
+# Bx Launcher roadmap
 
-Base project: Zalith Launcher 1.4.1.4 (not Zalith Launcher 2).
+## Foundation
+- [x] Pin the project to Zalith Launcher 1.4.1.4 (Zalith Launcher 1, not Zalith Launcher 2).
+- [x] Keep the upstream source reproducible through a pinned Git submodule.
+- [x] Add a reviewable Bx patch overlay.
+- [x] Establish a separate Bx Android application ID and display name.
+- [x] Remove reliance on upstream release-signing material.
+- [x] Preserve Java 25 runtime assets in ABI packaging.
+- [x] Add defensive Vulkan-loader diagnostics.
+- [ ] Obtain a successful Android CI build and inspect the APK.
 
-## Goals
+## Product work
+- [ ] Replace remaining upstream-facing branding and add Bx visual assets.
+- [ ] Implement customizable Liquid Glass: on/off, blur, transparency, panel style and reduced-effects fallback.
+- [ ] Profile startup, memory use, UI frame pacing and component loading.
+- [ ] Implement measured optimizations without changing Minecraft behavior unexpectedly.
+- [ ] Validate OpenGL ES, Vulkan/Zink and renderer fallbacks by device/GPU/driver.
+- [ ] Test supported Android versions and ABI targets.
+- [ ] Test representative Minecraft releases, including Java 8/17/21/25 selection.
 
-1. **Minecraft compatibility**
-   - Keep version metadata handling and Java runtime selection aligned with each Minecraft release.
-   - Validate each new Minecraft release against supported Android ABIs and graphics paths before declaring it compatible.
-2. **Reliability**
-   - Fix reproducible startup, download, account, renderer, and world-launch failures.
-   - Add diagnostics and regression checks; do not mask errors with silent fallbacks.
-3. **Liquid Glass**
-   - Add a master enable/disable switch.
-   - Expose blur strength, surface transparency, and a low-effects mode.
-   - Keep a no-blur fallback for devices where blur is unsupported or expensive.
-   - Do not label a preference as functional until it is wired to actual UI rendering.
-4. **Performance**
-   - Profile startup, memory, scrolling, image loading, and renderer setup.
-   - Cache only where it reduces repeated work without unbounded memory growth.
-5. **Device compatibility**
-   - Validate arm64-v8a, armeabi-v7a, x86, and x86_64 separately where supported.
-   - Test Android API levels, GPU drivers, OpenGL ES, Vulkan/Zink paths, and Java 8/17/21/25 runtime selection.
-
-## Release gates
-
-- Source compiles in GitHub Actions.
-- No upstream core functionality is removed.
-- License and third-party notices remain intact.
-- Each compatibility claim is backed by a device/ABI test matrix.
-- Performance changes include before/after measurements.
-
-## Current status
-
-This is a roadmap only. It does not claim that Liquid Glass, new Minecraft versions, or performance fixes have already been implemented or tested.
+## Release readiness
+- [ ] Run CI successfully for the pinned source and patch.
+- [ ] Install and launch the debug APK on physical devices.
+- [ ] Verify game download, account flow, Java runtime selection and game launch.
+- [ ] Verify renderer selection, logs, crash reporting and recovery.
+- [ ] Publish a release only after tests pass and source/license notices are complete.
