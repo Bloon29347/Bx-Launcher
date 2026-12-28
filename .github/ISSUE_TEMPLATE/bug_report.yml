@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible Bx Launcher problem
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include passwords, access tokens, account cookies, or private signing files."
+  - type: input
+    id: version
+    attributes:
+      label: Bx Launcher version / commit
+      placeholder: "Unknown if not yet displayed"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+    validations:
+      required: true
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics backend
+      options:
+        - Vulkan
+        - OpenGL ES
+        - Other
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and relevant log excerpt
+      description: Remove usernames, tokens, and other personal information.
+    validations:
+      required: true
