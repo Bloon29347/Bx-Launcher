@@ -52,6 +52,48 @@ jobs:
           set -euo pipefail
           git -C vendor/zalith-launcher-1 apply --check ../../patches/0001-bx-launcher-base.patch
           git -C vendor/zalith-launcher-1 apply ../../patches/0001-bx-launcher-base.patch
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path("vendor/zalith-launcher-1/ZalithLauncher/src/main/res")
+
+          def replace_exact(relative, old, new, expected=1):
+              path = root / relative
+              content = path.read_text(encoding="utf-8")
+              count = content.count(old)
+              if count != expected:
+                  raise SystemExit(f"{relative}: expected {expected} matches, found {count}")
+              path.write_text(content.replace(old, new), encoding="utf-8")
+
+          icon_old = '<foreground android:drawable="@mipmap/ic_launcher_foreground"/>'
+          icon_new = '<foreground android:drawable="@drawable/bx_launcher_logo"/>'
+          replace_exact("mipmap-anydpi-v26/ic_launcher.xml", icon_old, icon_new)
+          replace_exact("mipmap-anydpi-v26/ic_launcher_round.xml", icon_old, icon_new)
+
+          replace_exact(
+              "drawable/ic_launcher_background.xml",
+              'android:endColor="#FFD2C1"\n        android:centerColor="@android:color/white"\n        android:startColor="#C3EBFF"',
+              'android:endColor="#101027"\n        android:centerColor="#21104A"\n        android:startColor="#080817"'
+          )
+
+          colors = {
+              '#181818': '#0B0B18',
+              '#242424': '#080817',
+              '#232323': '#32105E',
+              '#1F7281': '#28205A',
+              '#3C3C3C': '#17172B',
+              '#5B5B5B': '#34245E',
+              '#888888': '#A855F7',
+              '#31E2D4': '#B36BFF',
+          }
+          color_file = root / "values-night/colors_night.xml"
+          content = color_file.read_text(encoding="utf-8")
+          for old, new in colors.items():
+              if content.count(old) != 1:
+                  raise SystemExit(f"colors_night.xml: expected one {old}, found {content.count(old)}")
+              content = content.replace(old, new)
+          color_file.write_text(content, encoding="utf-8")
+          PY
           rm -f vendor/zalith-launcher-1/ZalithLauncher/movtery-key.jks
           rm -f vendor/zalith-launcher-1/ZalithLauncher/debug.keystore
           git -C vendor/zalith-launcher-1 diff --check
