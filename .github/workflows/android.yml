@@ -43,7 +43,7 @@ jobs:
         run: yes | sdkmanager --licenses
 
       - name: Install Android build dependencies
-        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "build-tools;35.0.0" "ndk;25.2.9519653"
 
       - name: Validate and apply Bx source patch
         run: |
@@ -58,6 +58,20 @@ jobs:
           chmod +x gradlew
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build ZalithLauncher:assembleDebug -Darch=all --no-daemon
+
+      - name: Verify APK package, signature and alignment
+        shell: bash
+        working-directory: vendor/zalith-launcher-1
+        run: |
+          set -euo pipefail
+          APK="$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$APK"
+          echo "APK=$APK"
+          stat --printf='APK size: %s bytes\\n' "$APK"
+          sha256sum "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | head -n 8
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$APK"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
