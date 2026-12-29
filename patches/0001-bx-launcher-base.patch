@@ -97,7 +97,7 @@ index 006196f..791b7b1 100644
                              println("arch:$arch")
                              jreList.forEach { jreVersion ->
                                  val runtimeDir = File("$assetsDir/components/$jreVersion")
-@@ -226,5 +233,10 @@ tasks.named("preBuild") {
+@@ -226,4 +233,10 @@ tasks.named("preBuild") {
      dependsOn("generateInfoDistributor")
  }
  
