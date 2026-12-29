@@ -97,14 +97,16 @@ index 006196f..791b7b1 100644
                              println("arch:$arch")
                              jreList.forEach { jreVersion ->
                                  val runtimeDir = File("$assetsDir/components/$jreVersion")
-@@ -228,4 +235,10 @@ tasks.named("preBuild") {
+@@ -228,4 +235,11 @@ tasks.named("preBuild") {
      dependsOn("generateInfoDistributor")
  }
  
-+// The JRE module writes LWJGL assets consumed by mergeDebugAssets.
-+// Declare the dependency explicitly for Gradle task validation and ordering.
-+tasks.named("mergeDebugAssets") {
-+    dependsOn(":jre_lwjgl3glfw:jar")
++// Ensure generated LWJGL assets exist before Android merges debug assets.
++// configureEach also handles AGP's lazily registered variant tasks.
++tasks.configureEach {
++    if (name == "mergeDebugAssets") {
++        dependsOn(":jre_lwjgl3glfw:jar")
++    }
 +}
 +
  dependencies {
