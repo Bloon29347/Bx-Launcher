@@ -29,6 +29,7 @@ jobs:
       - name: Locate Android SDK command-line tools
         shell: bash
         run: |
+          set -euo pipefail
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
           if [[ -z "$SDKMANAGER" ]]; then
@@ -46,20 +47,24 @@ jobs:
         run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "build-tools;35.0.0" "ndk;25.2.9519653"
 
       - name: Validate and apply Bx source patch
+        shell: bash
         run: |
+          set -euo pipefail
           git -C vendor/zalith-launcher-1 apply --check ../../patches/0001-bx-launcher-base.patch
           git -C vendor/zalith-launcher-1 apply ../../patches/0001-bx-launcher-base.patch
           rm -f vendor/zalith-launcher-1/ZalithLauncher/movtery-key.jks
           rm -f vendor/zalith-launcher-1/ZalithLauncher/debug.keystore
+          git -C vendor/zalith-launcher-1 diff --check
 
       - name: Build JRE support module and debug APK
         working-directory: vendor/zalith-launcher-1
+        shell: bash
         run: |
+          set -euo pipefail
           chmod +x gradlew
-          mkdir -p out
-          ./gradlew jre_lwjgl3glfw:build ZalithLauncher:assembleDebug -Darch=all --no-daemon
+          ./gradlew jre_lwjgl3glfw:build ZalithLauncher:assembleDebug -Darch=all --no-daemon --stacktrace
 
-      - name: Verify APK package, signature and alignment
+      - name: Verify APK package, signature, contents and alignment
         shell: bash
         working-directory: vendor/zalith-launcher-1
         run: |
@@ -67,13 +72,32 @@ jobs:
           APK="$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
           test -n "$APK"
           echo "APK=$APK"
-          stat --printf='APK size: %s bytes\\n' "$APK"
+          stat --printf='APK size: %s bytes\n' "$APK"
           sha256sum "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | head -n 8
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
-          grep -q "Verified using v1 scheme (JAR signing): true" "$RUNNER_TEMP/apk-signature.txt"
+
+          AAPT="$ANDROID_HOME/build-tools/34.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          ZIPALIGN="$ANDROID_HOME/build-tools/35.0.0/zipalign"
+
+          BADGING="$("$AAPT" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | head -n 12
+          grep -q "package: name='com.bxlauncher.launcher.debug'" <<< "$BADGING"
+          grep -q "sdkVersion:'26'" <<< "$BADGING"
+
+          # The app's minSdk is 26 (Android 8.0). APK Signature Scheme v2
+          # is supported from Android 7.0 onward; v1 is not required here.
+          "$APKSIGNER" verify --verbose --min-sdk-version 26 --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" "$RUNNER_TEMP/apk-signature.txt"
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$APK"
+
+          "$ZIPALIGN" -c -P 16 -v 4 "$APK"
+          unzip -t "$APK" | tail -n 2
+
+          # Check that the packaged APK contains native libraries and bundled
+          # Java runtimes; this catches incomplete asset/native packaging.
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/apk-files.txt"
+          grep -q '^lib/arm64-v8a/' "$RUNNER_TEMP/apk-files.txt"
+          grep -q 'components/jre-17' "$RUNNER_TEMP/apk-files.txt"
+          grep -q 'components/jre-21' "$RUNNER_TEMP/apk-files.txt"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
