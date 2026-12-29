@@ -142,6 +142,16 @@ jobs:
           grep -q 'components/jre-17' "$RUNNER_TEMP/apk-files.txt"
           grep -q 'components/jre-21' "$RUNNER_TEMP/apk-files.txt"
 
+      - name: Upload APK as a GitHub Actions artifact
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bx-Launcher-APK
+          path: vendor/zalith-launcher-1/ZalithLauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
       - name: Publish APK directly to GitHub Releases
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
