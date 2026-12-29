@@ -12,7 +12,8 @@
 
 ## Product work
 - [ ] Replace remaining upstream-facing branding and add Bx visual assets.
-- [ ] Implement customizable Liquid Glass: on/off, blur, transparency, panel style and reduced-effects fallback.
+- [x] Add the first Liquid Glass material layer: on/off, transparency/intensity, panel styles and reduced-effects fallback.
+- [ ] Add true backdrop blur on supported Android versions and a measured no-blur fallback.
 - [ ] Profile startup, memory use, UI frame pacing and component loading.
 - [ ] Implement measured optimizations without changing Minecraft behavior unexpectedly.
 - [ ] Validate OpenGL ES, Vulkan/Zink and renderer fallbacks by device/GPU/driver.
