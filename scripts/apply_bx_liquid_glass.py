@@ -275,9 +275,12 @@ replace_once(settings_layout,
     'android:layout_width="match_parent"\n            android:layout_height="1dp"')
 # Make each tab compact enough to fit on landscape phones/tablets; the tab IDs
 # and ViewPager indices remain unchanged.
-replace_once(settings_layout,
-    'android:layout_width="wrap_content"\n                android:layout_height="wrap_content"\n                android:padding="@dimen/_8sdp"',
-    'android:layout_width="wrap_content"\n                android:layout_height="match_parent"\n                android:paddingHorizontal="8dp"\n                android:paddingVertical="6dp"',
-    expected=5)
+tab_old = 'android:layout_width="wrap_content"\n                android:layout_height="wrap_content"\n                android:padding="@dimen/_8sdp"'
+tab_new = 'android:layout_width="wrap_content"\n                android:layout_height="match_parent"\n                android:paddingHorizontal="8dp"\n                android:paddingVertical="6dp"'
+tab_content = settings_layout.read_text(encoding="utf-8")
+tab_count = tab_content.count(tab_old)
+if tab_count != 5:
+    raise SystemExit(f"fragment_settings.xml: expected 5 tab entries, found {tab_count}")
+settings_layout.write_text(tab_content.replace(tab_old, tab_new), encoding="utf-8")
 
 print("Liquid Glass source overlay generated.")
