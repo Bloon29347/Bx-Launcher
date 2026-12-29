@@ -259,25 +259,25 @@ replace_once(launcher_settings,
 # the Bx design reference. Keep the existing tab IDs and ViewPager wiring.
 settings_layout = res / "layout/fragment_settings.xml"
 replace_once(settings_layout,
-    'android:id="@+id/settings_viewpager"\\n        android:layout_width="0dp"\\n        android:layout_height="0dp"\\n        android:layout_marginStart="@dimen/_minus4sdp"\\n        app:layout_constraintBottom_toBottomOf="parent"\\n        app:layout_constraintEnd_toEndOf="parent"\\n        app:layout_constraintStart_toEndOf="@+id/settings_layout"\\n        app:layout_constraintTop_toTopOf="parent" />',
-    'android:id="@+id/settings_viewpager"\\n        android:layout_width="0dp"\\n        android:layout_height="0dp"\\n        android:layout_marginTop="8dp"\\n        app:layout_constraintBottom_toBottomOf="parent"\\n        app:layout_constraintEnd_toEndOf="parent"\\n        app:layout_constraintStart_toStartOf="parent"\\n        app:layout_constraintTop_toBottomOf="@+id/settings_layout" />')
+    'android:id="@+id/settings_viewpager"\n        android:layout_width="0dp"\n        android:layout_height="0dp"\n        android:layout_marginStart="@dimen/_minus4sdp"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toEndOf="@+id/settings_layout"\n        app:layout_constraintTop_toTopOf="parent" />',
+    'android:id="@+id/settings_viewpager"\n        android:layout_width="0dp"\n        android:layout_height="0dp"\n        android:layout_marginTop="8dp"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toBottomOf="@+id/settings_layout" />')
 replace_once(settings_layout,
-    'android:id="@+id/settings_layout"\\n        android:layout_width="wrap_content"\\n        android:layout_height="0dp"\\n        app:layout_constraintBottom_toBottomOf="parent"\\n        app:layout_constraintStart_toStartOf="parent"\\n        app:layout_constraintTop_toTopOf="parent">',
-    'android:id="@+id/settings_layout"\\n        android:layout_width="match_parent"\\n        android:layout_height="64dp"\\n        android:layout_margin="8dp"\\n        app:layout_constraintEnd_toEndOf="parent"\\n        app:layout_constraintStart_toStartOf="parent"\\n        app:layout_constraintTop_toTopOf="parent">')
+    'android:id="@+id/settings_layout"\n        android:layout_width="wrap_content"\n        android:layout_height="0dp"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toTopOf="parent">',
+    'android:id="@+id/settings_layout"\n        android:layout_width="match_parent"\n        android:layout_height="64dp"\n        android:layout_margin="8dp"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toTopOf="parent">')
 replace_once(settings_layout,
-    'android:layout_width="wrap_content"\\n            android:layout_height="match_parent"\\n            android:background="@color/menu_overlay"',
-    'android:layout_width="match_parent"\\n            android:layout_height="match_parent"\\n            android:background="@drawable/background_card"')
+    'android:layout_width="wrap_content"\n            android:layout_height="match_parent"\n            android:background="@color/menu_overlay"',
+    'android:layout_width="match_parent"\n            android:layout_height="match_parent"\n            android:background="@drawable/background_card"')
 replace_once(settings_layout,
     'app:tab_orientation="VERTICAL"',
     'app:tab_orientation="HORIZONTAL"')
 replace_once(settings_layout,
-    'android:layout_width="@dimen/_4sdp"\\n            android:layout_height="0dp"',
-    'android:layout_width="match_parent"\\n            android:layout_height="1dp"')
+    'android:layout_width="@dimen/_4sdp"\n            android:layout_height="0dp"',
+    'android:layout_width="match_parent"\n            android:layout_height="1dp"')
 # Make each tab compact enough to fit on landscape phones/tablets; the tab IDs
 # and ViewPager indices remain unchanged.
 replace_once(settings_layout,
-    'android:layout_width="wrap_content"\\n                android:layout_height="wrap_content"\\n                android:padding="@dimen/_8sdp"',
-    'android:layout_width="wrap_content"\\n                android:layout_height="match_parent"\\n                android:paddingHorizontal="8dp"\\n                android:paddingVertical="6dp"',
+    'android:layout_width="wrap_content"\n                android:layout_height="wrap_content"\n                android:padding="@dimen/_8sdp"',
+    'android:layout_width="wrap_content"\n                android:layout_height="match_parent"\n                android:paddingHorizontal="8dp"\n                android:paddingVertical="6dp"',
     expected=5)
 
 print("Liquid Glass source overlay generated.")
