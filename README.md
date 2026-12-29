@@ -14,7 +14,7 @@ The pinned upstream project is maintained as a Git submodule at `vendor/zalith-l
 - Vulkan loader diagnostics and defensive handling for missing renderer/VSync environment variables.
 - Android CI builds a debug APK and uploads it as a workflow artifact.
 
-The Liquid Glass interface, performance tuning, broad device compatibility and physical-device validation remain in the roadmap. A successful compile is not proof that every Minecraft version or GPU driver works.
+The first Bx Liquid Glass layer is now integrated into the launcher and settings UI, with an enable switch, transparency/intensity controls, panel styles and a reduced-effects fallback. It uses lightweight translucent native drawables; true backdrop blur is not yet implemented. Performance tuning, broad device compatibility and physical-device validation remain in the roadmap. A successful compile is not proof that every Minecraft version or GPU driver works.
 
 ## Clone the complete source
 
