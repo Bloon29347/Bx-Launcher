@@ -97,6 +97,17 @@ index 006196f..791b7b1 100644
                              println("arch:$arch")
                              jreList.forEach { jreVersion ->
                                  val runtimeDir = File("$assetsDir/components/$jreVersion")
+@@ -220,6 +231,11 @@ tasks.named("preBuild") {
+     dependsOn("generateInfoDistributor")
+ }
+ 
++// The JRE module writes LWJGL assets consumed by mergeDebugAssets.
++// Declare the dependency explicitly for Gradle task validation and ordering.
++tasks.named("mergeDebugAssets") {
++    dependsOn(":jre_lwjgl3glfw:jar")
++}
++
+ dependencies {
 diff --git a/ZalithLauncher/gradle.properties b/ZalithLauncher/gradle.properties
 index 873f312..e1faaef 100644
 --- a/ZalithLauncher/gradle.properties
