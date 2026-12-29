@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug:
@@ -99,10 +99,15 @@ jobs:
           grep -q 'components/jre-17' "$RUNNER_TEMP/apk-files.txt"
           grep -q 'components/jre-21' "$RUNNER_TEMP/apk-files.txt"
 
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+      - name: Publish APK directly to GitHub Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
         with:
-          name: Bx-Launcher-debug-apk
-          path: vendor/zalith-launcher-1/ZalithLauncher/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: continuous
+          name: Bx Launcher — compilación continua
+          body: APK de prueba generado automáticamente desde la rama bx-launcher-roadmap. Descarga e instala el archivo .apk directamente; no es necesario descomprimirlo.
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: vendor/zalith-launcher-1/ZalithLauncher/build/outputs/apk/debug/*.apk
