@@ -83,9 +83,10 @@ object BxLiquidGlass {
     }
 
     private fun applySurface(view: View) {
-        if (view.background == null || view.getTag(R.id.bx_glass_original_background) != null) return
-        val original = view.background
-        view.setTag(R.id.bx_glass_original_background, original)
+        if (view.background == null) return
+        if (view.getTag(R.id.bx_glass_original_background) == null) {
+            view.setTag(R.id.bx_glass_original_background, view.background)
+        }
         val reduced = AllSettings.bxLiquidGlassReduced.getValue()
         val opacity = AllSettings.bxLiquidGlassOpacity.getValue().coerceIn(25, 96)
         val strength = AllSettings.bxLiquidGlassStrength.getValue().coerceIn(0, 100)
