@@ -145,7 +145,7 @@ index c6cba27..51aa5c3 100644
      load_vulkan();
  
      if (!strncmp("opengles", renderer, 8))
-@@ -139,7 +149,6 @@ int pojavInitOpenGL() {
+@@ -139,6 +149,5 @@ int pojavInitOpenGL() {
      if (!strcmp(renderer, "vulkan_zink"))
      {
          pojav_environ->config_renderer = RENDERER_VK_ZINK;
