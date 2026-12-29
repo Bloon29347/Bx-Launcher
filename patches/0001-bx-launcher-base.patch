@@ -75,7 +75,7 @@ index 006196f..791b7b1 100644
              resValue("string", "storageProviderAuthorities", "$storageProviderId.debug")
          }
          create("proguard") {
-@@ -103,7 +106,16 @@ android {
+@@ -103,7 +106,18 @@ android {
              isMinifyEnabled = false
              proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
              resValue("string", "storageProviderAuthorities", storageProviderId)
