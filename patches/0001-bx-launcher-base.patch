@@ -213,7 +213,6 @@ new file mode 100644
 +</vector>
 +
 diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-index 7d1f9a1..b2d11c0 100644
 --- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 +++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 @@ -1,5 +1,5 @@
@@ -225,7 +224,6 @@ index 7d1f9a1..b2d11c0 100644
  </adaptive-icon>
 
 diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-index 7d1f9a1..b2d11c0 100644
 --- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 +++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 @@ -1,5 +1,5 @@
@@ -237,7 +235,6 @@ index 7d1f9a1..b2d11c0 100644
  </adaptive-icon>
 
 diff --git a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-index 3b5b8ac..1111111 100644
 --- a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
 +++ b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
 @@ -1,9 +1,9 @@
@@ -255,7 +252,6 @@ index 3b5b8ac..1111111 100644
  </shape>
 
 diff --git a/ZalithLauncher/src/main/res/values-night/colors_night.xml b/ZalithLauncher/src/main/res/values-night/colors_night.xml
-index 7d8e1d2..1111111 100644
 --- a/ZalithLauncher/src/main/res/values-night/colors_night.xml
 +++ b/ZalithLauncher/src/main/res/values-night/colors_night.xml
 @@ -5,8 +5,8 @@
