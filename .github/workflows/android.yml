@@ -167,3 +167,5 @@ jobs:
           overwrite_files: true
           fail_on_unmatched_files: true
           files: vendor/zalith-launcher-1/ZalithLauncher/build/outputs/apk/debug/*.apk
+
+# Rebuild after Liquid Glass patch helper correction.
