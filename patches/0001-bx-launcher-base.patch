@@ -219,11 +219,11 @@ index 0000000..1111111
 +        android:pathData="M74,41l4,-4 4,4 -4,4z" />
 +</vector>
 +
-+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-+index 7d1f9a1..b2d11c0 100644
-+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-+@@ -1,4 +1,4 @@
+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+index 7d1f9a1..b2d11c0 100644
+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+@@ -1,4 +1,4 @@
 + <?xml version="1.0" encoding="utf-8"?>
 + <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 +     <background android:drawable="@drawable/ic_launcher_background"/>
@@ -231,11 +231,11 @@ index 0000000..1111111
 ++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
 + </adaptive-icon>
 +
-+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-+index 7d1f9a1..b2d11c0 100644
-+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-+@@ -1,4 +1,4 @@
+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+index 7d1f9a1..b2d11c0 100644
+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+@@ -1,4 +1,4 @@
 + <?xml version="1.0" encoding="utf-8"?>
 + <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 +     <background android:drawable="@drawable/ic_launcher_background"/>
@@ -243,11 +243,11 @@ index 0000000..1111111
 ++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
 + </adaptive-icon>
 +
-+diff --git a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-+index 3b5b8ac..1111111 100644
-+--- a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-++++ b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-+@@ -1,8 +1,8 @@
+diff --git a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
+index 3b5b8ac..1111111 100644
+--- a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
++++ b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
+@@ -1,8 +1,8 @@
 + <shape xmlns:android="http://schemas.android.com/apk/res/android">
 +     <gradient
 +         android:angle="90"
@@ -261,11 +261,11 @@ index 0000000..1111111
 +     <size android:height="3dp" />
 + </shape>
 +
-+diff --git a/ZalithLauncher/src/main/res/values-night/colors_night.xml b/ZalithLauncher/src/main/res/values-night/colors_night.xml
-+index 7d8e1d2..1111111 100644
-+--- a/ZalithLauncher/src/main/res/values-night/colors_night.xml
-++++ b/ZalithLauncher/src/main/res/values-night/colors_night.xml
-+@@ -1,35 +1,35 @@
+diff --git a/ZalithLauncher/src/main/res/values-night/colors_night.xml b/ZalithLauncher/src/main/res/values-night/colors_night.xml
+index 7d8e1d2..1111111 100644
+--- a/ZalithLauncher/src/main/res/values-night/colors_night.xml
++++ b/ZalithLauncher/src/main/res/values-night/colors_night.xml
+@@ -1,35 +1,35 @@
 + <?xml version="1.0" encoding="utf-8"?>
 + <resources>
 +     <color name="black_or_white">#FFFFFF</color>
@@ -329,11 +329,11 @@ index 0000000..1111111
 +     <color name="primary_text">#FFFFFF</color>
 + </resources>
 +
-+diff --git a/ZalithLauncher/src/main/jni/egl_bridge.c b/ZalithLauncher/src/main/jni/egl_bridge.c
-+index c6cba27..7a11b20 100644
-+--- a/ZalithLauncher/src/main/jni/egl_bridge.c
-++++ b/ZalithLauncher/src/main/jni/egl_bridge.c
-+@@ -249,7 +249,13 @@ void* maybe_load_vulkan() {
+diff --git a/ZalithLauncher/src/main/jni/egl_bridge.c b/ZalithLauncher/src/main/jni/egl_bridge.c
+index c6cba27..7a11b20 100644
+--- a/ZalithLauncher/src/main/jni/egl_bridge.c
++++ b/ZalithLauncher/src/main/jni/egl_bridge.c
+@@ -249,7 +249,13 @@ void* maybe_load_vulkan() {
 +     // We use the env var because
 +     // 1. it's easier to do that
 +     // 2. it won't break if something will try to load vulkan and osmesa simultaneously
