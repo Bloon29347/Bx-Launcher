@@ -213,98 +213,98 @@ new file mode 100644
 +</vector>
 +
 +diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-+index 7d1f9a1..b2d11c0 100644
-+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-+@@ -1,4 +1,4 @@
-+ <?xml version="1.0" encoding="utf-8"?>
-+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-+     <background android:drawable="@drawable/ic_launcher_background"/>
-+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
-+ </adaptive-icon>
-+
-+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-+index 7d1f9a1..b2d11c0 100644
-+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-+@@ -1,4 +1,4 @@
-+ <?xml version="1.0" encoding="utf-8"?>
-+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-+     <background android:drawable="@drawable/ic_launcher_background"/>
-+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
-+ </adaptive-icon>
-+
-+diff --git a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-+index 3b5b8ac..1111111 100644
-+--- a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-++++ b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
-+@@ -1,8 +1,8 @@
-+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
-+     <gradient
-+         android:angle="90"
-+-        android:endColor="#FFD2C1"
-+-        android:centerColor="@android:color/white"
-+-        android:startColor="#C3EBFF"
-++        android:endColor="#101027"
-++        android:centerColor="#21104A"
-++        android:startColor="#080817"
-+         android:type="linear" />
-+     <size android:height="3dp" />
-+ </shape>
-+
-+diff --git a/ZalithLauncher/src/main/res/values-night/colors_night.xml b/ZalithLauncher/src/main/res/values-night/colors_night.xml
-+index 7d8e1d2..1111111 100644
-+--- a/ZalithLauncher/src/main/res/values-night/colors_night.xml
-++++ b/ZalithLauncher/src/main/res/values-night/colors_night.xml
-+@@ -5,8 +5,8 @@
-+-    <color name="background_app">#181818</color>
-++    <color name="background_app">#0B0B18</color>
-+     <color name="background_app_error">#431A1A</color>
-+     <color name="background_overlay">#464646</color>
-+-    <color name="background_status_bar">#242424</color>
-+-    <color name="background_menu_top">#232323</color>
-++    <color name="background_status_bar">#080817</color>
-++    <color name="background_menu_top">#32105E</color>
-+     <color name="background_menu_top_error">#E62E0909</color>
-+-    <color name="background_menu_element">#1F7281</color>
-++    <color name="background_menu_element">#28205A</color>
-+     <color name="background_ripple_effect">#DCDCDC</color>
-+@@ -14,10 +14,10 @@
-+-    <color name="button_background">#3C3C3C</color>
-+-    <color name="button_background_selected">#5B5B5B</color>
-+-    <color name="dialog_background">#232323</color>
-++    <color name="button_background">#17172B</color>
-++    <color name="button_background_selected">#34245E</color>
-++    <color name="dialog_background">#15152B</color>
-+ 
-+     <color name="menu_bar">#555555</color>
-+     <color name="menu_overlay">#BE232323</color>
-+-    <color name="menu_progress">#888888</color>
-++    <color name="menu_progress">#A855F7</color>
-+@@ -29,7 +29,7 @@
-+-    <color name="settings_category">#31E2D4</color>
-++    <color name="settings_category">#B36BFF</color>
-+ 
-+     <color name="icon_color">#FFFFFF</color>
-+     <color name="primary_text">#FFFFFF</color>
-+
-+diff --git a/ZalithLauncher/src/main/jni/egl_bridge.c b/ZalithLauncher/src/main/jni/egl_bridge.c
-+index c6cba27..7a11b20 100644
-+--- a/ZalithLauncher/src/main/jni/egl_bridge.c
-++++ b/ZalithLauncher/src/main/jni/egl_bridge.c
-+@@ -249,7 +249,12 @@ void* maybe_load_vulkan() {
-+     // We use the env var because
-+     // 1. it's easier to do that
-+     // 2. it won't break if something will try to load vulkan and osmesa simultaneously
-+-    if(getenv("VULKAN_PTR") == NULL) load_vulkan();
-+-    return (void*) strtoul(getenv("VULKAN_PTR"), NULL, 0x10);
-++    const char *vulkanPtr = getenv("VULKAN_PTR");
-++    if (vulkanPtr == NULL) {
-++        load_vulkan();
-++        vulkanPtr = getenv("VULKAN_PTR");
-++    }
-++    if (vulkanPtr == NULL || vulkanPtr[0] == '\0') return NULL;
-++    return (void*) (uintptr_t) strtoull(vulkanPtr, NULL, 0x10);
-+ }
+index 7d1f9a1..b2d11c0 100644
+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+     <background android:drawable="@drawable/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
+ </adaptive-icon>
+
+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+index 7d1f9a1..b2d11c0 100644
+--- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+     <background android:drawable="@drawable/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
++    <foreground android:drawable="@drawable/bx_launcher_logo"/>
+ </adaptive-icon>
+
+diff --git a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
+index 3b5b8ac..1111111 100644
+--- a/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
++++ b/ZalithLauncher/src/main/res/drawable/ic_launcher_background.xml
+@@ -1,8 +1,8 @@
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+     <gradient
+         android:angle="90"
+-        android:endColor="#FFD2C1"
+-        android:centerColor="@android:color/white"
+-        android:startColor="#C3EBFF"
++        android:endColor="#101027"
++        android:centerColor="#21104A"
++        android:startColor="#080817"
+         android:type="linear" />
+     <size android:height="3dp" />
+ </shape>
+
+diff --git a/ZalithLauncher/src/main/res/values-night/colors_night.xml b/ZalithLauncher/src/main/res/values-night/colors_night.xml
+index 7d8e1d2..1111111 100644
+--- a/ZalithLauncher/src/main/res/values-night/colors_night.xml
++++ b/ZalithLauncher/src/main/res/values-night/colors_night.xml
+@@ -5,8 +5,8 @@
+-    <color name="background_app">#181818</color>
++    <color name="background_app">#0B0B18</color>
+     <color name="background_app_error">#431A1A</color>
+     <color name="background_overlay">#464646</color>
+-    <color name="background_status_bar">#242424</color>
+-    <color name="background_menu_top">#232323</color>
++    <color name="background_status_bar">#080817</color>
++    <color name="background_menu_top">#32105E</color>
+     <color name="background_menu_top_error">#E62E0909</color>
+-    <color name="background_menu_element">#1F7281</color>
++    <color name="background_menu_element">#28205A</color>
+     <color name="background_ripple_effect">#DCDCDC</color>
+@@ -14,10 +14,10 @@
+-    <color name="button_background">#3C3C3C</color>
+-    <color name="button_background_selected">#5B5B5B</color>
+-    <color name="dialog_background">#232323</color>
++    <color name="button_background">#17172B</color>
++    <color name="button_background_selected">#34245E</color>
++    <color name="dialog_background">#15152B</color>
+ 
+     <color name="menu_bar">#555555</color>
+     <color name="menu_overlay">#BE232323</color>
+-    <color name="menu_progress">#888888</color>
++    <color name="menu_progress">#A855F7</color>
+@@ -29,7 +29,7 @@
+-    <color name="settings_category">#31E2D4</color>
++    <color name="settings_category">#B36BFF</color>
+ 
+     <color name="icon_color">#FFFFFF</color>
+     <color name="primary_text">#FFFFFF</color>
+
+diff --git a/ZalithLauncher/src/main/jni/egl_bridge.c b/ZalithLauncher/src/main/jni/egl_bridge.c
+index c6cba27..7a11b20 100644
+--- a/ZalithLauncher/src/main/jni/egl_bridge.c
++++ b/ZalithLauncher/src/main/jni/egl_bridge.c
+@@ -249,7 +249,12 @@ void* maybe_load_vulkan() {
+     // We use the env var because
+     // 1. it's easier to do that
+     // 2. it won't break if something will try to load vulkan and osmesa simultaneously
+-    if(getenv("VULKAN_PTR") == NULL) load_vulkan();
+-    return (void*) strtoul(getenv("VULKAN_PTR"), NULL, 0x10);
++    const char *vulkanPtr = getenv("VULKAN_PTR");
++    if (vulkanPtr == NULL) {
++        load_vulkan();
++        vulkanPtr = getenv("VULKAN_PTR");
++    }
++    if (vulkanPtr == NULL || vulkanPtr[0] == '\0') return NULL;
++    return (void*) (uintptr_t) strtoull(vulkanPtr, NULL, 0x10);
+ }
