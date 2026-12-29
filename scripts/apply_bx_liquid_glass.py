@@ -106,7 +106,7 @@ object BxLiquidGlass {
         val drawable = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(top, bottom))
         drawable.cornerRadius = view.resources.displayMetrics.density * if (reduced) 12f else 20f
         drawable.setStroke(
-            view.resources.displayMetrics.density * if (reduced) 0.7f else 1.1f,
+            (view.resources.displayMetrics.density * if (reduced) 0.7f else 1.1f).toInt().coerceAtLeast(1),
             Color.argb(if (reduced) 55 else 105, 255, 255, 255)
         )
         view.background = drawable
