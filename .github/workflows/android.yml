@@ -76,21 +76,22 @@ jobs:
               'android:endColor="#101027"\n        android:centerColor="#21104A"\n        android:startColor="#080817"'
           )
 
-          colors = {
-              '#181818': '#0B0B18',
-              '#242424': '#080817',
-              '#232323': '#32105E',
-              '#1F7281': '#28205A',
-              '#3C3C3C': '#17172B',
-              '#5B5B5B': '#34245E',
-              '#888888': '#A855F7',
-              '#31E2D4': '#B36BFF',
-          }
           color_file = root / "values-night/colors_night.xml"
           content = color_file.read_text(encoding="utf-8")
-          for old, new in colors.items():
+          replacements = {
+              '<color name="background_app">#181818</color>': '<color name="background_app">#0B0B18</color>',
+              '<color name="background_status_bar">#242424</color>': '<color name="background_status_bar">#080817</color>',
+              '<color name="background_menu_top">#232323</color>': '<color name="background_menu_top">#32105E</color>',
+              '<color name="background_menu_element">#1F7281</color>': '<color name="background_menu_element">#28205A</color>',
+              '<color name="button_background">#3C3C3C</color>': '<color name="button_background">#17172B</color>',
+              '<color name="button_background_selected">#5B5B5B</color>': '<color name="button_background_selected">#34245E</color>',
+              '<color name="dialog_background">#232323</color>': '<color name="dialog_background">#15152B</color>',
+              '<color name="menu_progress">#888888</color>': '<color name="menu_progress">#A855F7</color>',
+              '<color name="settings_category">#31E2D4</color>': '<color name="settings_category">#B36BFF</color>',
+          }
+          for old, new in replacements.items():
               if content.count(old) != 1:
-                  raise SystemExit(f"colors_night.xml: expected one {old}, found {content.count(old)}")
+                  raise SystemExit(f"colors_night.xml: expected one exact entry {old}, found {content.count(old)}")
               content = content.replace(old, new)
           color_file.write_text(content, encoding="utf-8")
           PY
