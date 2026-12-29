@@ -142,6 +142,7 @@ replace_once(launcher_settings,
     "        val context = requireContext()\n",
     """        val context = requireContext()
         addBxLiquidGlassControls()
+        BxLiquidGlass.applyToTree(view)
 """)
 # Add a compact native preference panel to the existing launcher settings page.
 replace_once(launcher_settings,
