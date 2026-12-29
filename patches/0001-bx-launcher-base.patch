@@ -189,7 +189,7 @@ diff --git a/ZalithLauncher/src/main/res/drawable/bx_launcher_logo.xml b/ZalithL
 new file mode 100644
 --- /dev/null
 +++ b/ZalithLauncher/src/main/res/drawable/bx_launcher_logo.xml
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,22 @@
 +<vector xmlns:android="http://schemas.android.com/apk/res/android"
 +    android:width="108dp"
 +    android:height="108dp"
@@ -212,7 +212,7 @@ new file mode 100644
 +    <path android:fillColor="#FFFFFFFF" android:pathData="M74,41l4,-4 4,4 -4,4z" />
 +</vector>
 +
-+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+diff --git a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 index 7d1f9a1..b2d11c0 100644
 --- a/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 +++ b/ZalithLauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
@@ -271,7 +271,7 @@ index 7d8e1d2..1111111 100644
 -    <color name="background_menu_element">#1F7281</color>
 +    <color name="background_menu_element">#28205A</color>
      <color name="background_ripple_effect">#DCDCDC</color>
-@@ -14,10 +14,10 @@
+@@ -14,7 +14,7 @@
 -    <color name="button_background">#3C3C3C</color>
 -    <color name="button_background_selected">#5B5B5B</color>
 -    <color name="dialog_background">#232323</color>
@@ -283,7 +283,7 @@ index 7d8e1d2..1111111 100644
      <color name="menu_overlay">#BE232323</color>
 -    <color name="menu_progress">#888888</color>
 +    <color name="menu_progress">#A855F7</color>
-@@ -29,7 +29,7 @@
+@@ -34,4 +34,4 @@
 -    <color name="settings_category">#31E2D4</color>
 +    <color name="settings_category">#B36BFF</color>
  
