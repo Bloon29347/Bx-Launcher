@@ -284,6 +284,17 @@ replace_once(settings_layout,
 replace_once(settings_layout,
     'app:tab_orientation="VERTICAL"',
     'app:tab_orientation="HORIZONTAL"')
+replace_once(settings_layout,
+    'app:layout_constraintEnd_toStartOf="@+id/shadowView"',
+    'app:layout_constraintEnd_toEndOf="parent"')
+replace_once(settings_layout,
+    'android:id="@+id/shadowView"\n            android:layout_width="match_parent"\n            android:layout_height="1dp"',
+    'android:id="@+id/shadowView"\n            android:layout_width="0dp"\n            android:layout_height="0dp"\n            android:visibility="gone"')
+# Horizontal tabs need natural text width; 0dp widths were intended for the old vertical rail.
+tab_xml = settings_layout.read_text(encoding="utf-8")
+tab_xml = tab_xml.replace('android:layout_width="0dp"\n                    android:layout_height="wrap_content"\n                    android:layout_alignParentEnd="true"',
+                          'android:layout_width="wrap_content"\n                    android:layout_height="wrap_content"')
+settings_layout.write_text(tab_xml, encoding="utf-8")
 
 # Bx settings header above the horizontal category strip.
 settings_content = settings_layout.read_text(encoding="utf-8")
@@ -674,6 +685,15 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
+""", encoding="utf-8")
+
+bx_home = res / "drawable/bx_home_icon.xml"
+bx_home.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,3L2,12h3v9h6v-6h2v6h6v-9h3L12,3zM17,19h-2v-6H9v6H7v-8.8l5,-4.5 5,4.5z" />
+</vector>
 """, encoding="utf-8")
 
 menu_icon = res / "drawable/bx_menu_icon.xml"
