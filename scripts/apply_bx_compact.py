@@ -162,8 +162,8 @@ colors.write_text(text, encoding="utf-8")
 # The runtime glass: white and translucent instead of opaque purple.
 liquid = next(MAIN.glob("java/**/BxLiquidGlass.kt"))
 text = liquid.read_text(encoding="utf-8")
-text, a = re.subn(r"val top = when \(style\) \{.*?\n        \}\n", "val top = if (style == \"solid\") Color.argb(235, 40, 30, 62) else Color.argb(62, 255, 255, 255)\n", text, flags=re.S)
-text, b = re.subn(r"val bottom = when \(style\) \{.*?\n        \}\n", "val bottom = if (style == \"solid\") Color.argb(235, 28, 20, 48) else Color.argb(46, 38, 24, 66)\n", text, flags=re.S)
+text, a = re.subn(r"val top = when \(style\) \{.*?\n        \}\n", "val tint = 255 - strength / 2\n        val top = when (style) {\n            \"solid\" -> Color.argb(235, 40, 30, 62)\n            \"dark\" -> Color.argb(alpha / 2, 18, 14, 32)\n            \"clear\" -> Color.argb(alpha / 5, 255, 255, 255)\n            else -> Color.argb(alpha / 3, tint, tint - 20, 255)\n        }\n", text, flags=re.S)
+text, b = re.subn(r"val bottom = when \(style\) \{.*?\n        \}\n", "val bottom = when (style) {\n            \"solid\" -> Color.argb(235, 28, 20, 48)\n            \"dark\" -> Color.argb(alpha / 3, 10, 8, 22)\n            \"clear\" -> Color.argb(alpha / 8, 210, 225, 255)\n            else -> Color.argb(alpha / 4, 38, 24, 66)\n        }\n", text, flags=re.S)
 if (a, b) != (1, 1):
     raise SystemExit("BxLiquidGlass: colours not found")
 text = text.replace("view.elevation = view.resources.displayMetrics.density * if (reduced) 1f else 4f", "view.elevation = 0f")
@@ -180,12 +180,12 @@ replace_once(JAVA / "feature/background/BackgroundManager.kt",
 path = RES / "fragment_launcher.xml"
 s = path.read_text(encoding="utf-8")
 s = edit(s, "bx_title", android__visibility="visible", android__layout_marginTop="14dp")
-s = edit(s, "version", android__layout_height="82dp", app__layout_constraintWidth_percent="0.25")
-s = edit(s, "version_icon", android__layout_width="24dp", android__layout_height="24dp")
+s = edit(s, "version", android__layout_height="66dp", app__layout_constraintWidth_percent="0.22")
+s = edit(s, "version_icon", android__layout_width="18dp", android__layout_height="18dp")
 s = edit(s, "version_name", android__textSize="12sp")
 s = edit(s, "version_info", android__textSize="10sp")
-s = edit(s, "manager_profile_button", android__layout_width="28dp", android__layout_height="28dp", android__padding="5dp")
-s = s.replace('android:layout_height="36dp"\n                    android:layout_alignParentBottom', 'android:layout_height="30dp"\n                    android:layout_alignParentBottom')
+s = edit(s, "manager_profile_button", android__layout_width="24dp", android__layout_height="24dp", android__padding="4dp")
+s = s.replace('android:layout_height="36dp"\n                    android:layout_alignParentBottom', 'android:layout_height="24dp"\n                    android:layout_alignParentBottom')
 s = s.replace('android:layout_marginStart="56dp"\n                    android:layout_marginEnd="48dp"', 'android:layout_marginStart="34dp"\n                    android:layout_marginEnd="32dp"')
 path.write_text(s, encoding="utf-8")
 
@@ -198,4 +198,39 @@ if n != 5:
 s = re.sub(r'android:textSize="12sp"', 'android:textSize="11sp"', s)
 s = edit(s, "settings_tab", android__padding="4dp")
 path.write_text(s, encoding="utf-8")
+# ---- Seven settings tabs: Pantalla, Controles, Juego, Launcher, Experimento, Tema, HUD ----
+path = RES / "fragment_settings.xml"
+s = path.read_text(encoding="utf-8")
+for key, label in (("video", "Pantalla"), ("control", "Controles"), ("game", "Juego"),
+                   ("launcher", "Launcher"), ("experimental", "Experimento")):
+    s, n = re.subn(rf'android:text="@string/setting_category_{key}\w*"', f'android:text="{label}"', s)
+    if n != 1:
+        raise SystemExit(f"settings tab {key}: found {n}")
+tabs = {m[1]: m[0] for m in re.finditer(r'[ \t]*<TextView\b(?:(?!<)[\s\S])*?android:text="(\w+)"(?:(?!<)[\s\S])*?/>\n', s)}
+
+
+def new_tab(source, label, view_id):
+    tab = tabs[source].replace(f'android:text="{source}"', f'android:text="{label}"')
+    return re.sub(r'android:id="@\+id/\w+"', f'android:id="@+id/{view_id}"', tab)
+
+
+s = s.replace(tabs["Experimento"], tabs["Experimento"] + new_tab("Launcher", "Tema", "bx_tab_theme") + new_tab("Juego", "HUD", "bx_tab_hud"))
+items_from = s.index('android:id="@+id/settings_tab"')
+s = s[:items_from] + s[items_from:].replace('android:layout_height="40dp"', 'android:layout_height="34dp"')
+path.write_text(s, encoding="utf-8")
+
+fragments = JAVA / "ui/fragment/settings"
+replace_once(fragments / "SettingCategory.kt", "EXPERIMENTAL", "EXPERIMENTAL, THEME, HUD")
+replace_once(fragments / "AbstractSettingsFragment.kt", "if (event.index == category.ordinal) {",
+             'if (event.index == (arguments?.getInt("bxIndex", category.ordinal) ?: category.ordinal)) {')
+for name, normal, special in (("Launcher", "launcher", "theme"), ("Game", "game", "hud")):
+    replace_once(fragments / f"{name}SettingsFragment.kt", f'BxCenter.attach(requireActivity(), view, "{normal}")',
+                 f'BxCenter.attach(requireActivity(), view, if (arguments?.containsKey("bxIndex") == true) "{special}" else "{normal}")')
+settings = JAVA / "ui/fragment/SettingsFragment.kt"
+replace_once(settings, "getItemCount(): Int = 5", "getItemCount(): Int = 7")
+replace_once(settings, "                else -> VideoSettingsFragment()\n",
+             '''                5 -> LauncherSettingsFragment(fragment).apply { arguments = android.os.Bundle().apply { putInt("bxIndex", 5) } }
+                6 -> GameSettingsFragment().apply { arguments = android.os.Bundle().apply { putInt("bxIndex", 6) } }
+                else -> VideoSettingsFragment()
+''')
 print("Bx compact layout applied.")

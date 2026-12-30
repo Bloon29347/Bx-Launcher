@@ -53,7 +53,7 @@ object BxCenter {
                 row("Bx SafeLaunch", "Explica los errores del último inicio") { info(activity, "SafeLaunch", BxTools.diagnose()) }
                 row("Bx Compatibility", "Comprueba la versión seleccionada") { info(activity, "Compatibilidad", BxTools.compatibility()) }
             }
-            "launcher" -> {
+            "theme" -> {
                 row("Título del inicio: texto", "Escribe tu propio nombre") { titleText(activity) }
                 row("Título del inicio: estilo", "Degradado de color") {
                     choose(activity, "Estilo", "titleStyle", BxTheme.titleStyles.map { it.first to it.second })
@@ -72,6 +72,8 @@ object BxCenter {
                     choose(activity, "Opacidad", "opacity", listOf("Original" to "", "20 %" to "20", "40 %" to "40", "60 %" to "60", "80 %" to "80", "95 %" to "95"))
                 }
                 row("Vídeo de fondo", "Mínimo 15 segundos, sin sonido") { videoMenu(activity) }
+            }
+            "launcher" -> {
                 row("Mi red social", "Muestra tu cuenta en el inicio") { social(activity) }
                 row("Grabadora", "Calidad, FPS, forma, bitrate y micrófono") { recorder(activity) }
                 row("Bx Resource Manager", "Caché y registros") {
@@ -81,7 +83,18 @@ object BxCenter {
                 }
             }
         }
-        content.addView(card, 0, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 })
+        // Each tab shows only its own group of the original settings.
+        val hidden = when (section) {
+            "theme" -> listOf(R.id.download_category, R.id.launcher_category)
+            "launcher" -> listOf(R.id.personalization_category)
+            "hud" -> listOf(R.id.version_category, R.id.language_category, R.id.java_category)
+            "game" -> listOf(R.id.game_menu_category)
+            else -> emptyList()
+        }
+        hidden.forEach { root.findViewById<View>(it)?.visibility = View.GONE }
+        if (card.childCount > 0) {
+            content.addView(card, 0, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 })
+        }
     }
 
     private fun toast(activity: Activity, text: String) = Toast.makeText(activity, text, Toast.LENGTH_SHORT).show()
