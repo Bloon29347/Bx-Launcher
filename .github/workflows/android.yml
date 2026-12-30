@@ -94,6 +94,24 @@ jobs:
                   raise SystemExit(f"colors_night.xml: expected one exact entry {old}, found {content.count(old)}")
               content = content.replace(old, new)
           color_file.write_text(content, encoding="utf-8")
+          default_color_file = root / "values/colors.xml"
+          default_content = default_color_file.read_text(encoding="utf-8")
+          default_replacements = {
+              '<color name="background_app">#BDD9DD</color>': '<color name="background_app">#10091F</color>',
+              '<color name="background_status_bar">#EDEDED</color>': '<color name="background_status_bar">#160D2B</color>',
+              '<color name="background_menu_top">#2D8B9C</color>': '<color name="background_menu_top">#32105E</color>',
+              '<color name="background_menu_element">#3299AB</color>': '<color name="background_menu_element">#28205A</color>',
+              '<color name="menu_overlay">#BEFFFFFF</color>': '<color name="menu_overlay">#B0181033</color>',
+              '<color name="background_item">#CCFFFFFF</color>': '<color name="background_item">#A82B1D52</color>',
+              '<color name="primary_text">#0E0E0E</color>': '<color name="primary_text">#F7F2FF</color>',
+              '<color name="icon_color">#151515</color>': '<color name="icon_color">#F7F2FF</color>',
+          }
+          for old, new in default_replacements.items():
+              if default_content.count(old) != 1:
+                  raise SystemExit(f"colors.xml: expected one exact entry {old}, found {default_content.count(old)}")
+              default_content = default_content.replace(old, new)
+          default_color_file.write_text(default_content, encoding="utf-8")
+
           PY
           rm -f vendor/zalith-launcher-1/ZalithLauncher/movtery-key.jks
           rm -f vendor/zalith-launcher-1/ZalithLauncher/debug.keystore
