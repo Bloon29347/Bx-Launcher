@@ -1,0 +1,6 @@
+<resources>
+    <string name="video_background_title">Vídeo de fondo</string>
+    <string name="video_background_desc">Elige un vídeo de 15 s o más. Mantén pulsado para quitarlo.</string>
+    <string name="video_background_saved">Vídeo de fondo guardado</string>
+    <string name="video_background_invalid">Usa un vídeo válido de al menos 15 segundos</string>
+</resources>

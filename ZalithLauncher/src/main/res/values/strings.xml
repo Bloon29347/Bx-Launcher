@@ -693,4 +693,8 @@
     <!-- Sponsorship Related -->
     <string name="request_sponsorship_title">Support My Development</string>
     <string name="request_sponsorship_message">Most of the content in this software is developed and maintained by me alone. If you find this software helpful and are in a position to do so, I hope you will consider sponsoring me to give me more motivation to continue developing and improving it. Thank you for your support!</string>
+    <string name="video_background_title">Video background</string>
+    <string name="video_background_desc">Choose a video of 15 s or more. Hold to remove it.</string>
+    <string name="video_background_saved">Video background saved</string>
+    <string name="video_background_invalid">Use a readable video of at least 15 seconds</string>
 </resources>

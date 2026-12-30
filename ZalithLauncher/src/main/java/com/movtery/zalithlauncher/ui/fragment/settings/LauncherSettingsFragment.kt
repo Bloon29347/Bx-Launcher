@@ -1,5 +1,10 @@
 package com.movtery.zalithlauncher.ui.fragment.settings
 
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import com.movtery.zalithlauncher.feature.background.VideoBackground
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -39,7 +44,25 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
         return binding.root
     }
 
+    private val pickVideo = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        val context = requireContext().applicationContext
+        Thread {
+            val ok = VideoBackground.save(context, uri)
+            Handler(Looper.getMainLooper()).post {
+                Toast.makeText(context, if (ok) R.string.video_background_saved else R.string.video_background_invalid, Toast.LENGTH_LONG).show()
+                if (ok) activity?.findViewById<View>(R.id.background_view)?.let { VideoBackground.attach(it) }
+            }
+        }.start()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        BaseSettingsWrapper(requireActivity(), binding.videoBackgroundLayout) { pickVideo.launch(arrayOf("video/*")) }
+        binding.videoBackgroundLayout.setOnLongClickListener {
+            VideoBackground.remove()
+            requireActivity().findViewById<View>(R.id.background_view)?.let { VideoBackground.detach(it) }
+            true
+        }
         val context = requireContext()
 
         SwitchSettingsWrapper(

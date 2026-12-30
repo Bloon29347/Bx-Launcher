@@ -49,6 +49,7 @@ import com.movtery.zalithlauncher.feature.accounts.AccountsManager;
 import com.movtery.zalithlauncher.feature.accounts.LocalAccountUtils;
 import com.movtery.zalithlauncher.feature.background.BackgroundManager;
 import com.movtery.zalithlauncher.feature.background.BackgroundType;
+import com.movtery.zalithlauncher.feature.background.VideoBackground;
 import com.movtery.zalithlauncher.feature.download.item.ModLoaderWrapper;
 import com.movtery.zalithlauncher.feature.log.Logging;
 import com.movtery.zalithlauncher.feature.mod.modpack.install.InstallExtra;
@@ -490,6 +491,7 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        VideoBackground.INSTANCE.attach(binding.backgroundView);
         setPageOpacity(AllSettings.getPageOpacity().getValue());
         VersionsManager.INSTANCE.refresh("LauncherActivity:onResume", false);
     }
@@ -582,6 +584,12 @@ public class LauncherActivity extends BaseActivity {
                     .setOnEnd(() -> binding.noticeLayout.setVisibility(View.GONE))
                     .start();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        VideoBackground.INSTANCE.detach(binding.backgroundView);
+        super.onPause();
     }
 
     private void refreshBackground() {
