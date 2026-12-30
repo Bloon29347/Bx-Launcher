@@ -48,6 +48,9 @@ s = edit(s, "version_icon", android__layout_width="32dp", android__layout_height
 s = edit(s, "manager_profile_button", android__layout_width="34dp", android__layout_height="34dp", android__padding="7dp")
 s = s.replace('android:layout_height="46dp"', 'android:layout_height="36dp"')
 s = edit(s, "play_button", android__layout_height="48dp", android__textSize="16sp", app__layout_constraintWidth_percent="0.18")
+s = re.sub(r'(android:id="@\+id/version"[^>]*?)\s+app:layout_constraintEnd_toStartOf="@\+id/play_button"', r'\1', s)
+s = edit(s, "version", android__layout_marginStart="0dp", android__layout_marginBottom="0dp")
+s = edit(s, "play_button", android__textColor="#FFFFFFFF")
 path.write_text(s, encoding="utf-8")
 
 # Settings: thinner bars and a side panel on the right.
@@ -56,8 +59,27 @@ s = path.read_text(encoding="utf-8")
 s = edit(s, "bx_settings_header", android__layout_height="44dp")
 for button in ("bx_settings_download", "bx_settings_home"):
     s = small_button(s, button)
-s = edit(s, "settings_layout", android__layout_height="44dp", android__layout_marginTop="56dp")
-s = edit(s, "settings_viewpager", android__layout_marginEnd="10dp", android__layout_marginBottom="8dp",
-         app__layout_constraintWidth_percent="0.58", app__layout_constraintHorizontal_bias="1")
+# Categories stacked in a left column; options in a taller, slightly narrower panel on the right.
+s = edit(s, "settings_layout", android__layout_width="190dp", android__layout_height="0dp",
+         android__layout_marginTop="56dp", android__layout_marginBottom="8dp",
+         app__layout_constraintBottom_toBottomOf="parent")
+s = re.sub(r'(android:id="@\+id/settings_layout"[^>]*?)\s+app:layout_constraintEnd_toEndOf="parent"', r'\1', s)
+s = edit(s, "bx_settings_back", android__layout_width="40dp", android__layout_height="32dp", android__padding="6dp")
+s = re.sub(r'(android:id="@\+id/bx_settings_back"[^>]*?)\s+app:layout_constraintBottom_toBottomOf="parent"', r'\1', s)
+s = edit(s, "settings_tab", android__layout_width="match_parent", android__layout_height="0dp",
+         android__layout_marginTop="6dp", app__tab_orientation="VERTICAL",
+         app__layout_constraintStart_toStartOf="parent", app__layout_constraintTop_toBottomOf="@+id/bx_settings_back",
+         app__layout_constraintBottom_toBottomOf="parent")
+s = re.sub(r'(android:id="@\+id/settings_tab"[^>]*?)\s+app:layout_constraintStart_toEndOf="@\+id/bx_settings_back"', r'\1', s)
+head, sep, tabs = s.partition('android:id="@+id/settings_tab"')
+start_tag, gt, items = tabs.partition(">")
+items = items.replace('android:layout_width="wrap_content"\n                android:layout_height="match_parent"',
+                      'android:layout_width="match_parent"\n                android:layout_height="40dp"')
+s = head + sep + start_tag + gt + items
+s = re.sub(r'(android:id="@\+id/settings_viewpager"[^>]*?)app:layout_constraintTop_toBottomOf="@\+id/settings_layout"',
+           r'\1app:layout_constraintTop_toTopOf="parent"', s)
+s = edit(s, "settings_viewpager", android__layout_marginTop="56dp", android__layout_marginEnd="10dp",
+         android__layout_marginBottom="6dp", app__layout_constraintWidth_percent="0.55",
+         app__layout_constraintHorizontal_bias="1")
 path.write_text(s, encoding="utf-8")
 print("Bx compact layout applied.")

@@ -11,7 +11,21 @@ object BxTheme {
     val colors = listOf(
         "Original" to "", "Violeta" to "#B08CFF", "Azul" to "#5AA9FF", "Cian" to "#35E0E0",
         "Verde" to "#62E58A", "Amarillo" to "#FFD84D", "Naranja" to "#FF9A45",
-        "Rojo" to "#FF5C6C", "Rosa" to "#FF7AD1", "Blanco" to "#F2F2F7"
+        "Rojo" to "#FF5C6C", "Rosa" to "#FF7AD1", "Blanco" to "#F2F2F7",
+        "Índigo" to "#6C7BFF", "Turquesa" to "#2DD4BF", "Lima" to "#B8F24A",
+        "Dorado" to "#E8B64C", "Coral" to "#FF7F6E", "Lavanda" to "#D6C2FF"
+    )
+
+    /** name to (accent, panel opacity, corner radius) */
+    val schemes = listOf(
+        "Original" to Triple("", "", ""),
+        "Galaxia" to Triple("#B08CFF", "40", "28"),
+        "Océano" to Triple("#5AA9FF", "60", "20"),
+        "Bosque" to Triple("#62E58A", "60", "14"),
+        "Atardecer" to Triple("#FF9A45", "40", "32"),
+        "Sakura" to Triple("#FF7AD1", "40", "36"),
+        "Carmesí" to Triple("#FF5C6C", "80", "8"),
+        "Cristal" to Triple("#F2F2F7", "20", "28")
     )
 
     private fun panel(view: View, color: Int, radius: Float) {
@@ -27,15 +41,18 @@ object BxTheme {
     fun applyHome(root: View) {
         val accent = runCatching { Color.parseColor(BxPrefs.get("accent")) }.getOrNull()
         val opacity = BxPrefs.get("opacity").toIntOrNull()
-        if (accent != null || opacity != null) {
+        val corner = BxPrefs.get("corner").toFloatOrNull()
+        if (accent != null || opacity != null || corner != null) {
             val base = accent ?: Color.rgb(120, 90, 200)
             val alpha = (opacity ?: 45) * 255 / 100
             val tint = Color.argb(alpha, Color.red(base) / 3, Color.green(base) / 3, Color.blue(base) / 3)
-            root.findViewById<View>(R.id.bx_top_bar)?.let { panel(it, tint, 32f) }
-            root.findViewById<View>(R.id.version)?.let { panel(it, tint, 28f) }
+            root.findViewById<View>(R.id.bx_top_bar)?.let { panel(it, tint, corner ?: 32f) }
+            root.findViewById<View>(R.id.version)?.let { panel(it, tint, corner ?: 28f) }
         }
         if (accent != null) {
-            root.findViewById<View>(R.id.play_button)?.let { panel(it, accent, 40f) }
+            root.findViewById<View>(R.id.play_button)?.let { panel(it, accent, corner ?: 40f) }
+            val dark = Color.luminance(accent) > 0.3f
+            root.findViewById<TextView>(R.id.play_button)?.setTextColor(if (dark) Color.rgb(22, 13, 43) else Color.WHITE)
             root.findViewById<TextView>(R.id.bx_title)?.setTextColor(accent)
         }
         root.findViewById<TextView>(R.id.bx_social)?.let { chip ->

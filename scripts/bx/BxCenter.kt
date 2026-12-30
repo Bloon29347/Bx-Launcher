@@ -51,6 +51,10 @@ object BxCenter {
                 row("Bx Compatibility", "Comprueba la versión seleccionada") { info(activity, "Compatibilidad", BxTools.compatibility()) }
             }
             "launcher" -> {
+                row("Bx Theme Studio: esquemas", "Combinaciones de color, transparencia y esquinas") { schemes(activity) }
+                row("Bx Theme Studio: esquinas", "Forma de los paneles del inicio") {
+                    choose(activity, "Esquinas", "corner", listOf("Original" to "", "Rectas" to "4", "Suaves" to "14", "Redondas" to "28", "Píldora" to "48"))
+                }
                 row("Bx Theme Studio: color", "Color de paneles, título y botón Jugar") {
                     choose(activity, "Color", "accent", BxTheme.colors)
                 }
@@ -82,6 +86,17 @@ object BxCenter {
             .setSingleChoiceItems(options.map { it.first }.toTypedArray(), current) { dialog, which ->
                 BxPrefs.set(key, options[which].second)
                 dialog.dismiss()
+            }.show()
+    }
+
+    private fun schemes(activity: Activity) {
+        AlertDialog.Builder(activity).setTitle("Esquemas")
+            .setItems(BxTheme.schemes.map { it.first }.toTypedArray()) { _, which ->
+                val (accent, opacity, corner) = BxTheme.schemes[which].second
+                BxPrefs.set("accent", accent)
+                BxPrefs.set("opacity", opacity)
+                BxPrefs.set("corner", corner)
+                toast(activity, "Esquema aplicado. Se ve al volver al inicio.")
             }.show()
     }
 
