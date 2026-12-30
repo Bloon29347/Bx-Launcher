@@ -112,9 +112,33 @@ jobs:
           python3 scripts/apply_bx_liquid_glass.py
           python3 scripts/apply_bx_glass_theme.py
 
+      - name: Prepare the fixed signing key
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BX_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::error::Missing secret BX_KEYSTORE_BASE64; refusing to build an APK with a random key."
+            exit 1
+          fi
+          base64 -d <<< "$KEYSTORE_BASE64" > "$RUNNER_TEMP/bx-firma.p12"
+          echo "BX_KEYSTORE_PATH=$RUNNER_TEMP/bx-firma.p12" >> "$GITHUB_ENV"
+
+          gradle=vendor/zalith-launcher-1/ZalithLauncher/build.gradle.kts
+          line='applicationIdSuffix = ".debug"'
+          test "$(grep -cF "$line" "$gradle")" = 1
+          sed -i "s|$line|$line\n            signingConfigs.findByName(\"bxRelease\")?.let { signingConfig = it }|" "$gradle"
+
+          # Every build gets a higher version code than the previous one.
+          sed -i "s/^launcher_version_code=.*/launcher_version_code=$((10000 + GITHUB_RUN_NUMBER))/" vendor/zalith-launcher-1/ZalithLauncher/gradle.properties
+
       - name: Build JRE support module and debug APK
         working-directory: vendor/zalith-launcher-1
         shell: bash
+        env:
+          BX_KEYSTORE_PASSWORD: ${{ secrets.BX_KEYSTORE_PASSWORD }}
+          BX_KEY_ALIAS: bx
         run: |
           set -euo pipefail
           chmod +x gradlew
@@ -150,6 +174,9 @@ jobs:
           # is supported from Android 7.0 onward; v1 is not required here.
           "$APKSIGNER" verify --verbose --min-sdk-version 26 --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" "$RUNNER_TEMP/apk-signature.txt"
+
+          # The certificate must never change, or updates stop installing.
+          grep -qi "SHA-256 digest: 119db948fe8bb93d9eebfd17087573ca1d5efbac8ea7b271cd43d36d50c459ac" "$RUNNER_TEMP/apk-signature.txt"
 
           "$ZIPALIGN" -c -P 16 -v 4 "$APK"
           unzip -t "$APK" | tail -n 2
