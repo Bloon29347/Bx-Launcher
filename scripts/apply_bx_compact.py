@@ -206,15 +206,20 @@ for key, label in (("video", "Pantalla"), ("control", "Controles"), ("game", "Ju
     s, n = re.subn(rf'android:text="@string/setting_category_{key}\w*"', f'android:text="{label}"', s)
     if n != 1:
         raise SystemExit(f"settings tab {key}: found {n}")
-tabs = {m[1]: m[0] for m in re.finditer(r'[ \t]*<TextView\b(?:(?!<)[\s\S])*?android:text="(\w+)"(?:(?!<)[\s\S])*?/>\n', s)}
+# Each tab is a whole container (icon + label), so new tabs copy the container.
+blocks = re.findall(r'[ \t]*<com\.movtery\.zalithlauncher\.ui\.layout\.AnimRelativeLayout\b[\s\S]*?</com\.movtery\.zalithlauncher\.ui\.layout\.AnimRelativeLayout>\n', s)
+tabs = {re.search(r'android:text="(\w+)"', block)[1]: block for block in blocks}
 
 
 def new_tab(source, label, view_id):
     tab = tabs[source].replace(f'android:text="{source}"', f'android:text="{label}"')
-    return re.sub(r'android:id="@\+id/\w+"', f'android:id="@+id/{view_id}"', tab)
+    tab = re.sub(r'\s*android:id="@\+id/\w+_settings"', "", tab)
+    tab = re.sub(r'(AnimRelativeLayout\b)', rf'\1\n                android:id="@+id/{view_id}"', tab, count=1)
+    return tab.replace("_image", "_image_" + view_id)
 
 
 s = s.replace(tabs["Experimento"], tabs["Experimento"] + new_tab("Launcher", "Tema", "bx_tab_theme") + new_tab("Juego", "HUD", "bx_tab_hud"))
+s = s.replace("@dimen/_28sdp", "20dp")
 items_from = s.index('android:id="@+id/settings_tab"')
 s = s[:items_from] + s[items_from:].replace('android:layout_height="40dp"', 'android:layout_height="34dp"')
 path.write_text(s, encoding="utf-8")
