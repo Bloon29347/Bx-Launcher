@@ -208,11 +208,11 @@ def scaled(body):
 icon("bx_icon_background",
      '<path android:pathData="M0,0h108v108h-108z"><aapt:attr name="android:fillColor">'
      '<gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108" '
-     'android:startColor="#FF9B6BFF" android:centerColor="#FF4C2A99" android:endColor="#FF140C30"/>'
+     'android:startColor="#FF35205F" android:centerColor="#FF150D2C" android:endColor="#FF05030B"/>'
      '</aapt:attr></path>'
-     f'<path android:pathData="{circle(54, 54, 34)}" android:fillColor="#1AFFFFFF" '
-     'android:strokeColor="#59FFFFFF" android:strokeWidth="1"/>')
-shadow = f'<group android:translateY="2">{line(B, "#FF1A0F3A", 8)}{line(X, "#FF1A0F3A", 7.5)}</group>'
+     f'<path android:pathData="{circle(54, 54, 34)}" android:fillColor="#0DFFFFFF" '
+     'android:strokeColor="#4DC4ADFF" android:strokeWidth="1"/>')
+shadow = f'<group android:translateY="2">{line(B, "#FF000000", 8)}{line(X, "#FF000000", 7.5)}</group>'
 icon("bx_icon_foreground", scaled(
     shadow + line(B, "#FFFFFFFF", 8) + line(X, "#FFCDB8FF", 7.5)
     + f'<path android:pathData="{STAR}" android:fillColor="#FFFFFFFF"/>'))
