@@ -1,0 +1,15 @@
+    <string name="skin_customize">Customize</string>
+    <string name="skin_upload">Upload new skin</string>
+    <string name="skin_slim">Slim arms (3 px)</string>
+    <string name="skin_capes">Capes</string>
+    <string name="skin_no_cape">No cape</string>
+    <string name="skin_capes_premium">Capes are only available for premium (Microsoft) accounts.</string>
+    <string name="skin_capes_empty">This account has no capes.</string>
+    <string name="skin_offline_note">Offline account: the skin is saved in the launcher only. Other players will not see it.</string>
+    <string name="skin_external_note">This account\'s skin is managed on its login server\'s website.</string>
+    <string name="skin_no_account">Add an account first.</string>
+    <string name="skin_invalid">The image must be a 64×64 or 64×32 PNG.</string>
+    <string name="skin_saved">Changes saved</string>
+    <string name="skin_loading">Loading…</string>
+    <string name="skin_expired">Session expired. Refresh the account and try again.</string>
+    <string name="skin_error">Error: %1$s</string>
