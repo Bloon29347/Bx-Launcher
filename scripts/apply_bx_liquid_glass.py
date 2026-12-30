@@ -118,6 +118,18 @@ object BxLiquidGlass {
 }
 """, encoding="utf-8")
 
+# Apply a violet-tinted glass material instead of the upstream pale blue surface.
+glass_source = glass.read_text(encoding="utf-8")
+glass_source = glass_source.replace(
+    "Color.argb(alpha, 226 + strength / 8, 235 + strength / 12, 255)",
+    "Color.argb(alpha, 112 + strength / 4, 82 + strength / 5, 168 + strength / 3)"
+)
+glass_source = glass_source.replace(
+    "Color.argb((alpha * 0.82f).toInt(), 150, 170, 220)",
+    "Color.argb((alpha * 0.82f).toInt(), 65, 42, 110)"
+)
+glass.write_text(glass_source, encoding="utf-8")
+
 main = java / "net/kdt/pojavlaunch/fragments/MainMenuFragment.java"
 replace_once(main,
     "import com.movtery.zalithlauncher.ui.fragment.AboutFragment;\n",
