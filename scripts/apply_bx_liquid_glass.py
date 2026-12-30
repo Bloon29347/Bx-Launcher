@@ -277,13 +277,74 @@ replace_once(settings_layout,
     'android:id="@+id/settings_viewpager"\n        android:layout_width="0dp"\n        android:layout_height="0dp"\n        android:layout_marginTop="8dp"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toBottomOf="@+id/settings_layout" />')
 replace_once(settings_layout,
     'android:id="@+id/settings_layout"\n        android:layout_width="wrap_content"\n        android:layout_height="0dp"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toTopOf="parent">',
-    'android:id="@+id/settings_layout"\n        android:layout_width="match_parent"\n        android:layout_height="64dp"\n        android:layout_margin="8dp"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toTopOf="parent">')
+    'android:id="@+id/settings_layout"\n        android:layout_width="match_parent"\n        android:layout_height="58dp"\n        android:layout_marginStart="10dp"\n        android:layout_marginTop="72dp"\n        android:layout_marginEnd="10dp"\n        app:layout_constraintEnd_toEndOf="parent"\n        app:layout_constraintStart_toStartOf="parent"\n        app:layout_constraintTop_toTopOf="parent">')
 replace_once(settings_layout,
     'android:layout_width="wrap_content"\n            android:layout_height="match_parent"\n            android:background="@color/menu_overlay"',
     'android:layout_width="match_parent"\n            android:layout_height="match_parent"\n            android:background="@drawable/background_card"')
 replace_once(settings_layout,
     'app:tab_orientation="VERTICAL"',
     'app:tab_orientation="HORIZONTAL"')
+
+# Bx settings header above the horizontal category strip.
+settings_content = settings_layout.read_text(encoding="utf-8")
+header = """    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bx_settings_header"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/background_item"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/bx_settings_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Bx Launcher"
+            android:textColor="@color/primary_text"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/bx_settings_subtitle"
+            app:layout_constraintEnd_toStartOf="@+id/bx_settings_home"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/bx_settings_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Configuración"
+            android:textColor="@color/secondary_text"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/bx_settings_home"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/bx_settings_title" />
+
+        <ImageButton
+            android:id="@+id/bx_settings_home"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Volver al inicio"
+            android:padding="9dp"
+            android:src="@drawable/ic_setting"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+"""
+if 'android:id="@+id/bx_settings_header"' not in settings_content:
+    settings_content = settings_content.replace('    <androidx.viewpager2.widget.ViewPager2', header + '    <androidx.viewpager2.widget.ViewPager2', 1)
+settings_layout.write_text(settings_content, encoding="utf-8")
+
 replace_once(settings_layout,
     'android:layout_width="@dimen/_4sdp"\n            android:layout_height="0dp"',
     'android:layout_width="match_parent"\n            android:layout_height="1dp"')
