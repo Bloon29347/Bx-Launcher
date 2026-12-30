@@ -291,7 +291,7 @@ replace_once(settings_layout,
     'app:layout_constraintEnd_toStartOf="@+id/shadowView"',
     'app:layout_constraintEnd_toEndOf="parent"')
 replace_once(settings_layout,
-    'android:id="@+id/shadowView"\n            android:layout_width="match_parent"\n            android:layout_height="1dp"',
+    'android:id="@+id/shadowView"\n            android:layout_width="@dimen/_4sdp"\n            android:layout_height="0dp"',
     'android:id="@+id/shadowView"\n            android:layout_width="0dp"\n            android:layout_height="0dp"\n            android:visibility="gone"')
 # Horizontal tabs need natural text width; 0dp widths were intended for the old vertical rail.
 tab_xml = settings_layout.read_text(encoding="utf-8")
@@ -359,9 +359,6 @@ if 'android:id="@+id/bx_settings_header"' not in settings_content:
     settings_content = settings_content.replace('    <androidx.viewpager2.widget.ViewPager2', header + '    <androidx.viewpager2.widget.ViewPager2', 1)
 settings_layout.write_text(settings_content, encoding="utf-8")
 
-replace_once(settings_layout,
-    'android:layout_width="@dimen/_4sdp"\n            android:layout_height="0dp"',
-    'android:layout_width="match_parent"\n            android:layout_height="1dp"')
 # Make each tab compact enough to fit on landscape phones/tablets; the tab IDs
 # and ViewPager indices remain unchanged.
 tab_old = 'android:layout_width="wrap_content"\n                android:layout_height="wrap_content"\n                android:padding="@dimen/_8sdp"'

@@ -111,6 +111,7 @@ jobs:
         run: |
           python3 scripts/apply_bx_liquid_glass.py
           python3 scripts/apply_bx_glass_theme.py
+          python3 scripts/apply_bx_ui.py
 
       - name: Prepare the fixed signing key
         shell: bash

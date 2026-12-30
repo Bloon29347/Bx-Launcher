@@ -167,7 +167,6 @@ sub(settings, 'app:tab_draw_indicator="true"', 'app:tab_draw_indicator="false"')
 sub(settings, 'android:paddingHorizontal="8dp"\n                android:paddingVertical="6dp"',
     'android:paddingHorizontal="14dp"\n                android:paddingVertical="6dp"\n'
     '                android:layout_margin="6dp"\n                android:background="@drawable/background_item"', 5)
-sub(settings, 'app:layout_constraintEnd_toStartOf="@+id/shadowView"', 'app:layout_constraintEnd_toEndOf="parent"')
 
 colors = RES / "values-night/colors_night.xml"
 for name, value in {"menu_overlay": "#2EFFFFFF", "background_item": "#1FFFFFFF",
