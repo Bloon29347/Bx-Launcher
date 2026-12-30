@@ -128,7 +128,13 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
-          ./gradlew jre_lwjgl3glfw:build ZalithLauncher:assembleDebug -Darch=all --no-daemon --stacktrace
+          if ! ./gradlew jre_lwjgl3glfw:build ZalithLauncher:assembleDebug -Darch=all --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then
+            MSG="$(grep -E -A6 '^e: |error:|ERROR:|What went wrong|^Caused by' "$RUNNER_TEMP/gradle.log" | grep -v '^\s*at ' | head -n 60)"
+            MSG="${MSG//'%'/'%25'}"
+            MSG="${MSG//$'\n'/'%0A'}"
+            echo "::error title=Gradle::$MSG"
+            exit 1
+          fi
 
       - name: Verify APK package, signature, contents and alignment
         shell: bash
