@@ -114,6 +114,7 @@ jobs:
           python3 scripts/apply_bx_ui.py
           python3 scripts/apply_bx_features.py
           python3 scripts/apply_bx_compact.py
+          python3 scripts/apply_bx_themes.py
 
       - name: Prepare the fixed signing key
         shell: bash

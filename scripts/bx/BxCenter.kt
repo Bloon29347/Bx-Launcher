@@ -54,6 +54,9 @@ object BxCenter {
                 row("Bx Compatibility", "Comprueba la versión seleccionada") { info(activity, "Compatibilidad", BxTools.compatibility()) }
             }
             "theme" -> {
+                row("Temas del launcher", "Fondo y colores con vista previa") {
+                    activity.startActivity(Intent(activity, BxThemePickerActivity::class.java))
+                }
                 row("Título del inicio: texto", "Escribe tu propio nombre") { titleText(activity) }
                 row("Título del inicio: estilo", "Degradado de color") {
                     choose(activity, "Estilo", "titleStyle", BxTheme.titleStyles.map { it.first to it.second })
