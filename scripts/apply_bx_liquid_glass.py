@@ -147,6 +147,9 @@ replace_once(settings_fragment,
 replace_once(settings_fragment,
     "    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        initViewPager()\n",
     "    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        BxLiquidGlass.applyToTree(view)\n        initViewPager()\n")
+replace_once(settings_fragment,
+    "        initViewPager()\n",
+    "        initViewPager()\n        binding.bxSettingsHome.setOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }\n")
 
 launcher_settings = java / "com/movtery/zalithlauncher/ui/fragment/settings/LauncherSettingsFragment.kt"
 replace_once(launcher_settings,
