@@ -28,6 +28,8 @@ import com.movtery.zalithlauncher.ui.fragment.AboutFragment;
 import com.movtery.zalithlauncher.ui.fragment.ControlButtonFragment;
 import com.movtery.zalithlauncher.ui.fragment.FilesFragment;
 import com.movtery.zalithlauncher.ui.fragment.FragmentWithAnim;
+import com.movtery.zalithlauncher.ui.skin.SkinCustomizeFragment;
+import com.movtery.zalithlauncher.ui.skin.SkinPreviewLoader;
 import com.movtery.zalithlauncher.ui.fragment.VersionManagerFragment;
 import com.movtery.zalithlauncher.ui.fragment.VersionsListFragment;
 import com.movtery.zalithlauncher.ui.subassembly.account.AccountViewWrapper;
@@ -97,6 +99,9 @@ public class MainMenuFragment extends FragmentWithAnim {
 
         binding.playButton.setOnClickListener(v -> EventBus.getDefault().post(new LaunchGameEvent()));
 
+        binding.customizeButton.setOnClickListener(v -> ZHTools.swapFragmentWithAnim(this, SkinCustomizeFragment.class, SkinCustomizeFragment.TAG, null));
+        SkinPreviewLoader.load(binding.skinPreview);
+
         binding.versionName.setSelected(true);
         binding.versionInfo.setSelected(true);
 
@@ -135,6 +140,7 @@ public class MainMenuFragment extends FragmentWithAnim {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void event(AccountUpdateEvent event) {
         if (accountViewWrapper != null) accountViewWrapper.refreshAccountInfo();
+        if (binding != null) SkinPreviewLoader.load(binding.skinPreview);
     }
 
     @Override
@@ -158,14 +164,16 @@ public class MainMenuFragment extends FragmentWithAnim {
 
     @Override
     public void slideIn(AnimPlayer animPlayer) {
-        animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.BounceInDown))
+        animPlayer.apply(new AnimPlayer.Entry(binding.skinLayout, Animations.BounceInDown))
+                .apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.BounceInDown))
                 .apply(new AnimPlayer.Entry(binding.playLayout, Animations.BounceInLeft))
                 .apply(new AnimPlayer.Entry(binding.playButtonsLayout, Animations.BounceEnlarge));
     }
 
     @Override
     public void slideOut(AnimPlayer animPlayer) {
-        animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.FadeOutUp))
+        animPlayer.apply(new AnimPlayer.Entry(binding.skinLayout, Animations.FadeOutUp))
+                .apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.FadeOutUp))
                 .apply(new AnimPlayer.Entry(binding.playLayout, Animations.FadeOutRight))
                 .apply(new AnimPlayer.Entry(binding.playButtonsLayout, Animations.BounceShrink));
     }

@@ -10,14 +10,39 @@
     android:orientation="vertical"
     tools:ignore="ContentDescription">
 
+    <LinearLayout
+        android:id="@+id/skin_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/_8sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/launcher_menu"
+        app:layout_constraintHorizontal_weight="2.8"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.movtery.zalithlauncher.ui.skin.SkinModelView
+            android:id="@+id/skin_preview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.movtery.zalithlauncher.ui.view.AnimButton
+            android:id="@+id/customize_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/skin_customize" />
+    </LinearLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/launcher_menu"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/play_layout"
-        app:layout_constraintHorizontal_weight="6.5"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_weight="4.2"
+        app:layout_constraintStart_toEndOf="@+id/skin_layout"
         app:layout_constraintTop_toTopOf="parent">
 
         <ScrollView
@@ -259,7 +284,7 @@
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_38sdp"
                     android:layout_marginBottom="@dimen/_8sdp"
-                    app:layout_constraintBottom_toTopOf="@+id/play_button"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/manager_profile_button"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toEndOf="parent"
@@ -322,7 +347,7 @@
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_setting"
-                    app:layout_constraintBottom_toTopOf="@+id/play_button"
+                    app:layout_constraintBottom_toBottomOf="@id/version"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/version" />
 
@@ -334,7 +359,7 @@
                     android:layout_marginBottom="@dimen/_8sdp"
                     android:text="@string/main_launch"
                     android:textAllCaps="true"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/version"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     tools:ignore="MissingConstraints" />
@@ -344,7 +369,7 @@
                     layout="@layout/view_account"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toTopOf="@id/version"
+                    app:layout_constraintBottom_toTopOf="@id/play_button"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
