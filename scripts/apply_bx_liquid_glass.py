@@ -331,7 +331,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
             android:contentDescription="Abrir menú"
             android:padding="9dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_menu"
+            android:src="@drawable/bx_menu_icon"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/manager_profile_button"
             app:layout_constraintTop_toTopOf="parent" />
@@ -526,6 +526,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
                 android:layout_height="76dp"
                 android:layout_marginStart="4dp"
                 android:layout_marginBottom="2dp"
+                app:layout_constraintWidth_percent="0.44"
                 android:background="@drawable/background_item"
                 android:padding="8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -564,7 +565,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:singleLine="true"
-                        android:textColor="@color/secondary_text"
+                        android:textColor="@color/primary_text"
                         android:textSize="12sp" />
                 </LinearLayout>
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
@@ -576,6 +577,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="4dp"
                 android:layout_marginBottom="10dp"
+                app:layout_constraintWidth_percent="0.29"
                 android:background="@drawable/background_item"
                 android:text="@string/main_launch"
                 android:textAllCaps="false"
@@ -600,6 +602,15 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
+""", encoding="utf-8")
+
+menu_icon = res / "drawable/bx_menu_icon.xml"
+menu_icon.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M3,6h18v2H3zM3,11h18v2H3zM3,16h18v2H3z" />
+</vector>
 """, encoding="utf-8")
 
 account_layout = res / "layout/view_account.xml"
@@ -661,6 +672,10 @@ main_menu = java / "net/kdt/pojavlaunch/fragments/MainMenuFragment.java"
 replace_once(main_menu,
     "        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));\n",
     """        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));
+replace_once(main,
+    '            binding.managerProfileButton.setVisibility(View.GONE);',
+    '            binding.managerProfileButton.setVisibility(View.VISIBLE);')
+
         binding.bxMenuButton.setOnClickListener(v -> {
             binding.launcherMenu.setVisibility(
                     binding.launcherMenu.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
