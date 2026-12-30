@@ -108,4 +108,12 @@ sub(menu, "    @Override\n    public void onStart() {\n",
 launcher = POJAV / "LauncherActivity.java"
 sub(launcher, "    protected void onResume() {\n",
     "    protected void onResume() {\n        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n")
+text = launcher.read_text(encoding="utf-8")
+stop = "    @Override\n    protected void onStop() {\n"
+call = "        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.detach(this);\n"
+if stop in text:
+    launcher.write_text(text.replace(stop, stop + call, 1), encoding="utf-8")
+else:
+    head, brace, tail = text.rpartition("}")
+    launcher.write_text(head + stop + call + "        super.onStop();\n    }\n" + brace + tail, encoding="utf-8")
 print("Bx features applied.")

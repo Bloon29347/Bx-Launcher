@@ -21,6 +21,14 @@ object BxVideoBackground {
 
     fun file(context: Context) = File(context.filesDir, "bx_background.mp4")
 
+    /** Frees the video decoder while the launcher is not in front. */
+    @JvmStatic
+    fun detach(activity: Activity) {
+        val anchor = activity.findViewById<android.view.View>(R.id.background_view) ?: return
+        val parent = anchor.parent as? ViewGroup ?: return
+        parent.findViewWithTag<TextureView>(TAG)?.let { parent.removeView(it) }
+    }
+
     @JvmStatic
     fun attach(activity: Activity) {
         val anchor = activity.findViewById<android.view.View>(R.id.background_view) ?: return

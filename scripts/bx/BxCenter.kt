@@ -45,6 +45,9 @@ object BxCenter {
                 }
             }
             "game" -> {
+                row("Modo máximo FPS", "Baja resolución y gráficos para ganar fluidez. Guarda tu configuración anterior.") {
+                    info(activity, "Máximo FPS", BxTools.maxFps())
+                }
                 row("Bx AutoDetect", "Revisa tu teléfono y recomienda ajustes") { autoDetect(activity) }
                 row("Bx QuickSwitch", "Guarda y cambia perfiles de rendimiento") { quickSwitch(activity) }
                 row("Bx SafeLaunch", "Explica los errores del último inicio") { info(activity, "SafeLaunch", BxTools.diagnose()) }

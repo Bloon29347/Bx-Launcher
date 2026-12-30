@@ -72,6 +72,34 @@ object BxTools {
         BxPrefs.set("height", "")
     }
 
+    // ---- Max FPS ----
+    fun maxFps(): String {
+        saveProfile("Antes de Máx. FPS")
+        listOf<Pair<String, Any>>(
+            AllSettings.resolutionRatio.key to 70, AllSettings.forceVsync.key to false,
+            AllSettings.vsyncInZink.key to false, AllSettings.sustainedPerformance.key to false,
+            AllSettings.bigCoreAffinity.key to true, AllSettings.bxForceRefreshRate.key to true
+        ).forEach { (key, value) -> Settings.Manager.put(key, value).save() }
+        BxPrefs.set("height", "")
+        BxPrefs.set("presentMode", "immediate")
+
+        val options = VersionsManager.getCurrentVersion()?.let { File(it.getGameDir(), "options.txt") }
+        if (options == null || !options.isFile)
+            return "Ajustes del launcher aplicados. Abre el juego una vez y vuelve a pulsar para ajustar sus gráficos."
+        val backup = File(options.parentFile, "options.txt.antes-fps")
+        if (!backup.exists()) options.copyTo(backup)
+        val wanted = mutableMapOf(
+            "renderDistance" to "6", "simulationDistance" to "5", "enableVsync" to "false",
+            "maxFps" to "260", "entityShadows" to "false", "particles" to "2", "mipmapLevels" to "0"
+        )
+        val lines = options.readLines().map { line ->
+            val key = line.substringBefore(':')
+            wanted.remove(key)?.let { "$key:$it" } ?: line
+        }
+        options.writeText((lines + wanted.map { "${it.key}:${it.value}" }).joinToString("\n", postfix = "\n"))
+        return "Aplicado. Para volver, usa QuickSwitch → Antes de Máx. FPS (gráficos: options.txt.antes-fps)."
+    }
+
     // ---- SafeLaunch ----
     private val causes = listOf(
         "OutOfMemoryError|Could not reserve enough space" to "Falta memoria o asignaste demasiada. Ajusta la memoria con AutoDetect y quita mods pesados.",
