@@ -41,7 +41,7 @@ sub(jre, '        envMap.put("FORCE_VSYNC", String.valueOf(AllSettings.getForceV
 surface = POJAV / "MinecraftGLSurface.java"
 sub(surface, "    public void refreshSize() {\n",
     "    public void refreshSize() {\n"
-    '        int bxHeight = com.movtery.zalithlauncher.ui.bx.BxPrefs.int("height");\n'
+    '        int bxHeight = com.movtery.zalithlauncher.ui.bx.BxPrefs.intValue("height");\n'
     "        if (bxHeight > 0 && Tools.currentDisplayMetrics.heightPixels > 0) {\n"
     "            AllStaticSettings.scaleFactor = (float) bxHeight / Tools.currentDisplayMetrics.heightPixels;\n"
     "        }\n")

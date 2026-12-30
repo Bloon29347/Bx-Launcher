@@ -16,6 +16,7 @@ object BxPrefs {
     fun get(key: String): String = load().getProperty(key, "")
 
     @JvmStatic
+    @JvmName("intValue")
     fun int(key: String): Int = get(key).toIntOrNull() ?: 0
 
     @Synchronized
