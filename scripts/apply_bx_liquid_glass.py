@@ -601,16 +601,6 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
                 app:layout_constraintHorizontal_bias="1"
                 app:layout_constraintStart_toEndOf="@id/version" />
 
-            <ImageButton
-                android:id="@+id/manager_profile_button"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:visibility="gone"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_setting"
-                app:layout_constraintBottom_toTopOf="@id/play_button"
-                app:layout_constraintEnd_toEndOf="parent" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
