@@ -2,13 +2,16 @@ package com.movtery.zalithlauncher.ui.skin
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -98,7 +101,10 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
     private fun setBusy(busy: Boolean) {
         val b = binding ?: return
         b.upload.isEnabled = !busy && (isPremium || isOffline)
-        for (i in 0 until b.capeList.childCount) b.capeList.getChildAt(i).isEnabled = !busy
+        for (i in 0 until b.capeList.childCount) {
+            val row = b.capeList.getChildAt(i) as ViewGroup
+            for (j in 0 until row.childCount) row.getChildAt(j).isEnabled = !busy
+        }
     }
 
     private fun showError(error: Throwable) {
@@ -143,21 +149,42 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
         capes.forEach { (cape, image) -> addCapeButton(cape.name, image, cape.active) { equip(cape.id) } }
     }
 
+    /** A card with the player seen from behind wearing the cape. Two cards per row. */
     private fun addCapeButton(name: String, texture: Bitmap?, selected: Boolean, onClick: () -> Unit) {
         val b = binding ?: return
-        val button = Button(requireContext())
-        button.text = if (selected) "✓ $name" else name
-        button.isAllCaps = false
-        texture?.let {
-            val scale = it.width / 64
-            val front = Bitmap.createBitmap(it, scale, scale, 10 * scale, 16 * scale)
-            val drawable = BitmapDrawable(resources, Bitmap.createScaledBitmap(front, 60, 96, false))
-            drawable.setBounds(0, 0, 60, 96)
-            button.setCompoundDrawables(drawable, null, null, null)
-            button.compoundDrawablePadding = 24
+        val context = requireContext()
+        val density = resources.displayMetrics.density
+        fun dp(value: Int) = (value * density).toInt()
+
+        val row = (b.capeList.getChildAt(b.capeList.childCount - 1) as? LinearLayout)?.takeIf { it.childCount < 2 }
+            ?: LinearLayout(context).also {
+                it.weightSum = 2f
+                b.capeList.addView(it, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
+        val card = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(8), dp(10), dp(8), dp(8))
+            background = GradientDrawable().apply {
+                setColor(Color.argb(if (selected) 85 else 35, 255, 255, 255))
+                cornerRadius = 18 * density
+                setStroke(dp(if (selected) 2 else 1), Color.argb(if (selected) 255 else 90, 255, 255, 255))
+            }
+            setOnClickListener { onClick() }
         }
-        button.setOnClickListener { onClick() }
-        b.capeList.addView(button, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val model = SkinModelView(context).apply {
+            yaw = Math.PI.toFloat() + 0.35f
+            draggable = false
+            skin?.let { setModel(it, slim, texture) }
+        }
+        card.addView(model, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(130)))
+        card.addView(TextView(context).apply {
+            text = if (selected) "✓ $name" else name
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+        })
+        row.addView(card, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+            setMargins(dp(4), dp(4), dp(4), dp(4))
+        })
     }
 
     private fun equip(capeId: String?) {

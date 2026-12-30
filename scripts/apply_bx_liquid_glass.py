@@ -171,15 +171,15 @@ replace_once(launcher_settings,
         val context = requireContext()
         val scroll = binding.root as? android.widget.ScrollView ?: return
         val content = scroll.getChildAt(0) as? ViewGroup ?: return
+        val dp = resources.displayMetrics.density
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 22, 24, 22)
+            setPadding((16 * dp).toInt(), (14 * dp).toInt(), (16 * dp).toInt(), (14 * dp).toInt())
             background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(Color.argb(225, 28, 24, 52))
-                cornerRadius = 22f * resources.displayMetrics.density
-                setStroke((resources.displayMetrics.density).toInt().coerceAtLeast(1), Color.argb(95, 255, 255, 255))
+                setColor(Color.argb(45, 255, 255, 255))
+                cornerRadius = 22f * dp
+                setStroke(dp.toInt().coerceAtLeast(1), Color.argb(95, 255, 255, 255))
             }
-            elevation = 4f * resources.displayMetrics.density
         }
         val title = TextView(context).apply {
             text = "Bx Liquid Glass"
@@ -199,7 +199,7 @@ replace_once(launcher_settings,
                 this.text = text
                 textSize = 13f
                 setTextColor(Color.WHITE)
-                setPadding(0, 18, 0, 2)
+                setPadding(0, (12 * dp).toInt(), 0, (2 * dp).toInt())
             })
         }
         fun saveAndRefresh(key: String, value: Any) {

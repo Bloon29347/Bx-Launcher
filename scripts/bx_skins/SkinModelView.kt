@@ -18,7 +18,8 @@ class SkinModelView @JvmOverloads constructor(context: Context, attrs: Attribute
     private var quads: List<SkinGeometry.Quad> = emptyList()
     private var screen = FloatArray(0)
     private var order = LongArray(0)
-    private var yaw = 0.45f
+    var yaw = 0.45f
+    var draggable = true
     private var pitch = 0.12f
     private var lastX = 0f
     private var lastY = 0f
@@ -59,6 +60,7 @@ class SkinModelView @JvmOverloads constructor(context: Context, attrs: Attribute
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (!draggable) return false
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> parent?.requestDisallowInterceptTouchEvent(true)
             MotionEvent.ACTION_MOVE -> {
