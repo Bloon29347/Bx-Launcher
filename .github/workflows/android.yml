@@ -108,7 +108,9 @@ jobs:
           git -C vendor/zalith-launcher-1 diff --check
 
       - name: Apply Bx Liquid Glass interface
-        run: python3 scripts/apply_bx_liquid_glass.py
+        run: |
+          python3 scripts/apply_bx_liquid_glass.py
+          python3 scripts/apply_bx_glass_theme.py
 
       - name: Build JRE support module and debug APK
         working-directory: vendor/zalith-launcher-1
