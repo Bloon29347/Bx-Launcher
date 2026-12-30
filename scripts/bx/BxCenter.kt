@@ -54,6 +54,13 @@ object BxCenter {
                 row("Bx Compatibility", "Comprueba la versión seleccionada") { info(activity, "Compatibilidad", BxTools.compatibility()) }
             }
             "launcher" -> {
+                row("Título del inicio: texto", "Escribe tu propio nombre") { titleText(activity) }
+                row("Título del inicio: estilo", "Degradado de color") {
+                    choose(activity, "Estilo", "titleStyle", BxTheme.titleStyles.map { it.first to it.second })
+                }
+                row("Título del inicio: tamaño", "Grande, mediano, pequeño u oculto") {
+                    choose(activity, "Tamaño", "titleSize", listOf("Mediano" to "", "Pequeño" to "22", "Grande" to "40", "Oculto" to "0"))
+                }
                 row("Bx Theme Studio: esquemas", "Combinaciones de color, transparencia y esquinas") { schemes(activity) }
                 row("Bx Theme Studio: esquinas", "Forma de los paneles del inicio") {
                     choose(activity, "Esquinas", "corner", listOf("Original" to "", "Rectas" to "4", "Suaves" to "14", "Redondas" to "28", "Píldora" to "48"))
@@ -74,7 +81,7 @@ object BxCenter {
                 }
             }
         }
-        content.addView(card, 0)
+        content.addView(card, 0, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 })
     }
 
     private fun toast(activity: Activity, text: String) = Toast.makeText(activity, text, Toast.LENGTH_SHORT).show()
@@ -90,6 +97,13 @@ object BxCenter {
                 BxPrefs.set(key, options[which].second)
                 dialog.dismiss()
             }.show()
+    }
+
+    private fun titleText(activity: Activity) {
+        val field = input(activity, "Bx Launcher", BxPrefs.get("titleText"))
+        AlertDialog.Builder(activity).setTitle("Título del inicio").setView(field)
+            .setPositiveButton("Guardar") { _, _ -> BxPrefs.set("titleText", field.text.toString().trim().take(24)) }
+            .setNegativeButton("Cancelar", null).show()
     }
 
     private fun schemes(activity: Activity) {

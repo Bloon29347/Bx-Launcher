@@ -119,4 +119,83 @@ s, n = re.subn('android:foregroundServiceType="mediaProjection"', 'android:foreg
 if n < 1:
     raise SystemExit("manifest: recorder service not found")
 manifest.write_text(s, encoding="utf-8")
+# ---- Clear glass, End background and proportions ----
+import shutil
+
+MAIN = RES.parent.parent
+JAVA = MAIN / "java/com/movtery/zalithlauncher"
+
+
+def replace_once(path, old, new):
+    text = path.read_text(encoding="utf-8")
+    if text.count(old) != 1:
+        raise SystemExit(f"{path}: expected one {old!r}, found {text.count(old)}")
+    path.write_text(text.replace(old, new), encoding="utf-8")
+
+
+def glass(radius, top, bottom, stroke="#59FFFFFF"):
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            '<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">\n'
+            f'    <corners android:radius="{radius}dp"/>\n'
+            f'    <gradient android:angle="270" android:startColor="{top}" android:endColor="{bottom}"/>\n'
+            f'    <stroke android:width="1dp" android:color="{stroke}"/>\n'
+            '</shape>\n')
+
+
+shapes = {"bx_glass_panel": glass(22, "#40FFFFFF", "#26201436"), "background_card": glass(18, "#33FFFFFF", "#33201436"),
+          "bx_menu_panel": glass(20, "#D0403458", "#D0261C3C"), "background_item_unselected": glass(14, "#2EFFFFFF", "#14FFFFFF", "#40FFFFFF")}
+for name, xml in shapes.items():
+    targets = list(MAIN.glob(f"res/drawable*/{name}.xml"))
+    if not targets:
+        raise SystemExit(f"drawable not found: {name}")
+    for target in targets:
+        target.write_text(xml, encoding="utf-8")
+
+colors = MAIN / "res/values-night/colors_night.xml"
+text = colors.read_text(encoding="utf-8")
+for name, value in (("menu_overlay", "#4D140E28"), ("background_item", "#33FFFFFF"), ("background_menu_top", "#4D140E28")):
+    text, n = re.subn(rf'(<color name="{name}">)[^<]*(</color>)', rf"\g<1>{value}\g<2>", text)
+    if n != 1:
+        raise SystemExit(f"color not found: {name}")
+colors.write_text(text, encoding="utf-8")
+
+# The runtime glass: white and translucent instead of opaque purple.
+liquid = next(MAIN.glob("java/**/BxLiquidGlass.kt"))
+text = liquid.read_text(encoding="utf-8")
+text, a = re.subn(r"val top = when \(style\) \{.*?\n        \}\n", "val top = if (style == \"solid\") Color.argb(235, 40, 30, 62) else Color.argb(62, 255, 255, 255)\n", text, flags=re.S)
+text, b = re.subn(r"val bottom = when \(style\) \{.*?\n        \}\n", "val bottom = if (style == \"solid\") Color.argb(235, 28, 20, 48) else Color.argb(46, 38, 24, 66)\n", text, flags=re.S)
+if (a, b) != (1, 1):
+    raise SystemExit("BxLiquidGlass: colours not found")
+text = text.replace("view.elevation = view.resources.displayMetrics.density * if (reduced) 1f else 4f", "view.elevation = 0f")
+liquid.write_text(text, encoding="utf-8")
+
+# The End as the default background (a user image or video still wins).
+(MAIN / "res/drawable-nodpi").mkdir(exist_ok=True)
+shutil.copy("scripts/assets/bx_end.jpg", MAIN / "res/drawable-nodpi/bx_end.jpg")
+replace_once(JAVA / "feature/background/BackgroundManager.kt",
+             "ContextCompat.getDrawable(context, R.color.background_app)\n        )",
+             "ContextCompat.getDrawable(context, R.drawable.bx_end)\n        )\n        backgroundView.scaleType = ImageView.ScaleType.CENTER_CROP")
+
+# Home: visible title and a smaller version card.
+path = RES / "fragment_launcher.xml"
+s = path.read_text(encoding="utf-8")
+s = edit(s, "bx_title", android__visibility="visible", android__layout_marginTop="14dp")
+s = edit(s, "version", android__layout_height="82dp", app__layout_constraintWidth_percent="0.25")
+s = edit(s, "version_icon", android__layout_width="24dp", android__layout_height="24dp")
+s = edit(s, "version_name", android__textSize="12sp")
+s = edit(s, "version_info", android__textSize="10sp")
+s = edit(s, "manager_profile_button", android__layout_width="28dp", android__layout_height="28dp", android__padding="5dp")
+s = s.replace('android:layout_height="36dp"\n                    android:layout_alignParentBottom', 'android:layout_height="30dp"\n                    android:layout_alignParentBottom')
+s = s.replace('android:layout_marginStart="56dp"\n                    android:layout_marginEnd="48dp"', 'android:layout_marginStart="34dp"\n                    android:layout_marginEnd="32dp"')
+path.write_text(s, encoding="utf-8")
+
+# Settings: category names on one line, tabs inset from their card.
+path = RES / "fragment_settings.xml"
+s = path.read_text(encoding="utf-8")
+s, n = re.subn(r'(\n\s*)(android:text="@string/setting_category_\w+")', r'\1\2\1android:singleLine="true"\1android:ellipsize="end"', s)
+if n != 5:
+    raise SystemExit(f"settings categories: found {n}")
+s = re.sub(r'android:textSize="12sp"', 'android:textSize="11sp"', s)
+s = edit(s, "settings_tab", android__padding="4dp")
+path.write_text(s, encoding="utf-8")
 print("Bx compact layout applied.")

@@ -28,6 +28,27 @@ object BxTheme {
         "Cristal" to Triple("#F2F2F7", "20", "28")
     )
 
+    /** name to "startColor,endColor" */
+    val titleStyles = listOf(
+        "Galaxia" to "", "Hielo" to "#FFFFFF,#7FD4FF", "Fuego" to "#FFE27A,#FF5C6C",
+        "Esmeralda" to "#D9FFE8,#2DD4BF", "Sakura" to "#FFFFFF,#FF7AD1", "Blanco" to "#FFFFFF,#FFFFFF"
+    )
+
+    private fun styleTitle(title: TextView) {
+        val size = BxPrefs.get("titleSize").toFloatOrNull() ?: 30f
+        title.visibility = if (size == 0f) View.GONE else View.VISIBLE
+        title.text = BxPrefs.get("titleText").ifEmpty { "Bx Launcher" }
+        title.textSize = size
+        title.typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.ITALIC)
+        title.letterSpacing = 0.06f
+        val pair = BxPrefs.get("titleStyle").ifEmpty { "#FFFFFF,#C49BFF" }.split(",")
+        title.setTextColor(Color.WHITE)
+        title.paint.shader = android.graphics.LinearGradient(0f, 0f, 0f, title.textSize * 1.2f,
+            Color.parseColor(pair[0]), Color.parseColor(pair[1]), android.graphics.Shader.TileMode.CLAMP)
+        title.setShadowLayer(18f, 0f, 4f, Color.argb(200, 60, 20, 110))
+        title.invalidate()
+    }
+
     private fun panel(view: View, color: Int, radius: Float) {
         view.background = GradientDrawable().apply {
             setColor(color)
@@ -53,8 +74,8 @@ object BxTheme {
             root.findViewById<View>(R.id.play_button)?.let { panel(it, accent, corner ?: 40f) }
             val dark = Color.luminance(accent) > 0.3f
             root.findViewById<TextView>(R.id.play_button)?.setTextColor(if (dark) Color.rgb(22, 13, 43) else Color.WHITE)
-            root.findViewById<TextView>(R.id.bx_title)?.setTextColor(accent)
         }
+        root.findViewById<TextView>(R.id.bx_title)?.let { styleTitle(it) }
         root.findViewById<TextView>(R.id.bx_social)?.let { chip ->
             val name = BxPrefs.get("socialName")
             val url = BxPrefs.get("socialUrl")
