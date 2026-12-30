@@ -682,15 +682,11 @@ account_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
 # through the existing gear action.
 main_menu = java / "net/kdt/pojavlaunch/fragments/MainMenuFragment.java"
 replace_once(main_menu,
-    "        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));\\n",
+    "        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));",
     """        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));
         binding.bxMenuButton.setOnClickListener(v -> {
             binding.launcherMenu.setVisibility(
                     binding.launcherMenu.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-        });
-""")
-replace_once(main_menu,
-    "            binding.managerProfileButton.setVisibility(View.GONE);",
-    "            binding.managerProfileButton.setVisibility(View.VISIBLE);")
+        });""")
 
 print("Liquid Glass source overlay generated.")
