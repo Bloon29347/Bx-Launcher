@@ -137,7 +137,7 @@ jobs:
 
           # Every build gets a higher version code than the previous one.
           sed -i "s/^launcher_version_code=.*/launcher_version_code=$((10000 + GITHUB_RUN_NUMBER))/" vendor/zalith-launcher-1/ZalithLauncher/gradle.properties
-          sed -i "s/^launcher_version_name=.*/launcher_version_name=0.3.1/" vendor/zalith-launcher-1/ZalithLauncher/gradle.properties
+          sed -i "s/^launcher_version_name=.*/launcher_version_name=0.3.2/" vendor/zalith-launcher-1/ZalithLauncher/gradle.properties
 
       - name: Build JRE support module and debug APK
         working-directory: vendor/zalith-launcher-1

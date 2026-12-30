@@ -35,7 +35,7 @@ object BxThemes {
     fun select(theme: Theme) {
         BxPrefs.set("bgTheme", theme.id)
         BxPrefs.set("accent", theme.accent)
-        BxPrefs.set("opacity", if (theme.accent.isEmpty()) "" else "30")
+        BxPrefs.set("opacity", "")
         BxPrefs.set("corner", "")
         // A custom menu image would hide the theme, so go back to "no custom image".
         val saved = BackgroundManager.properties

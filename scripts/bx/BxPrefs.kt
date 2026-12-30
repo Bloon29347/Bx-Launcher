@@ -19,11 +19,16 @@ object BxPrefs {
     @JvmName("intValue")
     fun int(key: String): Int = get(key).toIntOrNull() ?: 0
 
+    /** Lets the screen repaint as soon as an option changes. */
+    @Volatile
+    var onChange: (() -> Unit)? = null
+
     @Synchronized
     fun set(key: String, value: String) {
         val all = load()
         if (value.isEmpty()) all.remove(key) else all.setProperty(key, value)
         file().outputStream().use { all.store(it, null) }
+        onChange?.invoke()
     }
 
     /** Extra environment for the game. Empty options leave the driver defaults. */

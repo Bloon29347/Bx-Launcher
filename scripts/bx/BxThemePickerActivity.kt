@@ -1,6 +1,7 @@
 package com.movtery.zalithlauncher.ui.bx
 
 import android.app.Activity
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -67,7 +68,9 @@ class BxThemePickerActivity : Activity() {
         BxThemes.all.forEach { theme ->
             val thumb = ImageView(this).apply {
                 scaleType = ImageView.ScaleType.CENTER_CROP
-                setImageResource(theme.image)
+                // Small decode: the full wallpapers are large.
+                setImageBitmap(BitmapFactory.decodeResource(resources, theme.image,
+                    BitmapFactory.Options().apply { inSampleSize = 8 }))
                 background = shape(Color.BLACK, 14)
                 clipToOutline = true
                 contentDescription = theme.title

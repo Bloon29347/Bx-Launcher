@@ -23,7 +23,7 @@ def regex(path, pattern, new):
     path.write_text(text, encoding="utf-8")
 
 
-# Wallpapers are copied byte for byte: no resizing or recompression.
+# Wallpapers: 2560 px versions upscaled with Real-ESRGAN, copied as they are.
 for picture in Path("scripts/assets/themes").glob("*.jpg"):
     shutil.copy(picture, RES / "drawable-nodpi" / picture.name)
 
@@ -47,7 +47,11 @@ regex(launcher, r"(protected void onCreate\(Bundle savedInstanceState\) \{\n)",
       r"\1        com.movtery.zalithlauncher.ui.bx.BxThemes.applyStyle(this);\n")
 # Repaint the wallpaper when coming back from the picker.
 sub(launcher, "        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n",
-    "        refreshBackground();\n        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n")
+    "        refreshBackground();\n        com.movtery.zalithlauncher.ui.bx.BxTint.install(this);\n"
+    "        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n")
+(RES / "values/bx_tint_ids.xml").write_text(
+    '<resources>\n    <item name="bx_tint" type="id"/>\n    <item name="bx_tint_listener" type="id"/>\n'
+    '    <item name="bx_tint_original" type="id"/>\n</resources>\n', encoding="utf-8")
 
 regex(APP / "ui/activity/SplashActivity.kt", r"(\n([ \t]*)setContentView\([^\n]*\))",
       r"\1\n\2com.movtery.zalithlauncher.ui.bx.BxThemes.paintSplash(this)")

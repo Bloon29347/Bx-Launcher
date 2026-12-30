@@ -63,18 +63,18 @@ object BxTheme {
         val accent = runCatching { Color.parseColor(BxPrefs.get("accent")) }.getOrNull()
         val opacity = BxPrefs.get("opacity").toIntOrNull()
         val corner = BxPrefs.get("corner").toFloatOrNull()
-        if (accent != null || opacity != null || corner != null) {
-            val base = accent ?: Color.rgb(120, 90, 200)
-            val alpha = (opacity ?: 45) * 255 / 100
-            val tint = Color.argb(alpha, Color.red(base) / 3, Color.green(base) / 3, Color.blue(base) / 3)
-            root.findViewById<View>(R.id.bx_top_bar)?.let { panel(it, tint, corner ?: 32f) }
-            root.findViewById<View>(R.id.version)?.let { panel(it, tint, corner ?: 28f) }
+        // Panel colour comes from BxTint; here only the custom opacity and corners.
+        val tint = Color.argb((opacity ?: 45) * 255 / 100, 40, 30, 66)
+        val custom = opacity != null || corner != null
+        listOf(R.id.bx_top_bar to 32f, R.id.version to 28f).forEach { (id, radius) ->
+            val view = root.findViewById<View>(id) ?: return@forEach
+            if (view.getTag(R.id.bx_tint_original) == null) view.setTag(R.id.bx_tint_original, view.background)
+            if (custom) panel(view, tint, corner ?: radius)
+            else view.background = view.getTag(R.id.bx_tint_original) as? android.graphics.drawable.Drawable
+            view.setTag(R.id.bx_tint, null)
         }
-        if (accent != null) {
-            root.findViewById<View>(R.id.play_button)?.let { panel(it, accent, corner ?: 40f) }
-            val dark = Color.luminance(accent) > 0.3f
-            root.findViewById<TextView>(R.id.play_button)?.setTextColor(if (dark) Color.rgb(22, 13, 43) else Color.WHITE)
-        }
+        val dark = accent != null && Color.luminance(accent) > 0.3f
+        root.findViewById<TextView>(R.id.play_button)?.setTextColor(if (dark) Color.rgb(22, 13, 43) else Color.WHITE)
         root.findViewById<TextView>(R.id.bx_title)?.let { styleTitle(it) }
         root.findViewById<TextView>(R.id.bx_social)?.let { chip ->
             val name = BxPrefs.get("socialName")
