@@ -88,6 +88,8 @@ jobs:
               '<color name="dialog_background">#232323</color>': '<color name="dialog_background">#15152B</color>',
               '<color name="menu_progress">#888888</color>': '<color name="menu_progress">#A855F7</color>',
               '<color name="settings_category">#31E2D4</color>': '<color name="settings_category">#B36BFF</color>',
+              '<color name="menu_overlay">#BE232323</color>': '<color name="menu_overlay">#B0181033</color>',
+              '<color name="background_item">#BF2E2E2E</color>': '<color name="background_item">#A82B1D52</color>',
           }
           for old, new in replacements.items():
               if content.count(old) != 1:
