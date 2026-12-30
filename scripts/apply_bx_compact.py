@@ -79,7 +79,44 @@ s = head + sep + start_tag + gt + items
 s = re.sub(r'(android:id="@\+id/settings_viewpager"[^>]*?)app:layout_constraintTop_toBottomOf="@\+id/settings_layout"',
            r'\1app:layout_constraintTop_toTopOf="parent"', s)
 s = edit(s, "settings_viewpager", android__layout_marginTop="56dp", android__layout_marginEnd="10dp",
-         android__layout_marginBottom="6dp", app__layout_constraintWidth_percent="0.55",
-         app__layout_constraintHorizontal_bias="1")
+         android__layout_marginBottom="6dp", android__layout_marginStart="208dp")
+items_from = s.index('android:id="@+id/settings_tab"')
+s = s[:items_from] + s[items_from:].replace('android:textColor="@color/black_or_white"',
+    'android:textColor="@color/black_or_white"\n                    android:textSize="12sp"')
 path.write_text(s, encoding="utf-8")
+# Version screens: rounded side panel with spaced buttons, tidy filter bar.
+for name, ids in (("fragment_versions_list", ("create_path_button", "refresh_button", "return_button")),
+                  ("fragment_version", ("return_button",))):
+    path = RES / f"{name}.xml"
+    s = path.read_text(encoding="utf-8")
+    s = edit(s, "operate_main_layout", android__background="@drawable/background_card",
+             android__layout_marginTop="8dp", android__layout_marginBottom="8dp", android__layout_marginEnd="10dp")
+    s = edit(s, "shadowView", android__visibility="invisible")
+    for view_id in ids:
+        s = edit(s, view_id, android__layout_marginTop="6dp")
+    if name == "fragment_versions_list":
+        s = edit(s, "favorites_folder_tab", android__layout_marginStart="8dp")
+        s = edit(s, "title_view", android__layout_marginStart="16dp", android__layout_marginTop="12dp",
+                 android__textStyle="bold")
+    else:
+        s = edit(s, "search_version", android__paddingVertical="8dp")
+    path.write_text(s, encoding="utf-8")
+
+# Do not fetch or show the upstream project's announcements.
+activity = Path("vendor/zalith-launcher-1/ZalithLauncher/src/main/java/net/kdt/pojavlaunch/LauncherActivity.java")
+s = activity.read_text(encoding="utf-8")
+if s.count("        checkNotice();\n") != 1:
+    raise SystemExit("LauncherActivity: checkNotice call not found")
+activity.write_text(s.replace("        checkNotice();\n", ""), encoding="utf-8")
+
+# Recorder can use the microphone.
+manifest = RES.parent.parent / "AndroidManifest.xml"
+s = manifest.read_text(encoding="utf-8")
+for permission in ("RECORD_AUDIO", "FOREGROUND_SERVICE_MICROPHONE"):
+    if f'android.permission.{permission}"' not in s:
+        s = s.replace("<application", f'<uses-permission android:name="android.permission.{permission}" />\n\n    <application', 1)
+s, n = re.subn('android:foregroundServiceType="mediaProjection"', 'android:foregroundServiceType="mediaProjection|microphone"', s)
+if n < 1:
+    raise SystemExit("manifest: recorder service not found")
+manifest.write_text(s, encoding="utf-8")
 print("Bx compact layout applied.")

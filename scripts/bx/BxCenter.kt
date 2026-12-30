@@ -66,7 +66,7 @@ object BxCenter {
                 }
                 row("Vídeo de fondo", "Mínimo 15 segundos, sin sonido") { videoMenu(activity) }
                 row("Mi red social", "Muestra tu cuenta en el inicio") { social(activity) }
-                row("Grabadora", "Graba la pantalla (sin audio)") { recorder(activity) }
+                row("Grabadora", "Calidad, FPS, forma, bitrate y micrófono") { recorder(activity) }
                 row("Bx Resource Manager", "Caché y registros") {
                     AlertDialog.Builder(activity).setTitle("Recursos").setMessage(BxTools.usage())
                         .setPositiveButton("Limpiar") { _, _ -> BxTools.clean(); toast(activity, "Limpieza terminada") }
@@ -168,13 +168,40 @@ object BxCenter {
             }.setNegativeButton("Cancelar", null).show()
     }
 
+    /** Recorder panel: one row per option, showing its current value. */
     @JvmStatic
     fun recorder(activity: Activity) {
-        AlertDialog.Builder(activity).setTitle("Grabadora")
-            .setMessage("Graba toda la pantalla, también el juego, sin audio. Se guarda en Películas/BxLauncher. Para parar, vuelve aquí o usa la notificación.")
+        val pad = (12 * activity.resources.displayMetrics.density).toInt()
+        val list = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, pad) }
+        var dialog: AlertDialog? = null
+        fun option(title: String, key: String, options: List<Pair<String, String>>) {
+            val row = TextView(activity)
+            fun show() { row.text = title + "\n" + (options.firstOrNull { it.second == BxPrefs.get(key) } ?: options[0]).first }
+            show()
+            row.textSize = 14f
+            row.setTextColor(activity.getColor(R.color.black_or_white))
+            row.setPadding(pad, pad, pad, pad)
+            row.setBackgroundResource(R.drawable.background_item)
+            row.setOnClickListener {
+                AlertDialog.Builder(activity).setTitle(title)
+                    .setItems(options.map { it.first }.toTypedArray()) { _, which ->
+                        BxPrefs.set(key, options[which].second)
+                        show()
+                    }.show()
+            }
+            list.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 })
+        }
+        option("Calidad del vídeo", "recRes", listOf("720p (predeterminado)" to "", "480p" to "480", "1080p" to "1080", "1440p" to "1440"))
+        option("FPS del vídeo", "recFps", listOf("30 FPS (predeterminado)" to "", "24 FPS" to "24", "60 FPS" to "60"))
+        option("Forma del vídeo", "recShape", listOf("Adaptable (igual que lo que ves)" to "", "16:9" to "16:9"))
+        option("Bitrate", "recBitrate", listOf("8 Mbps (predeterminado)" to "", "4 Mbps" to "4", "12 Mbps" to "12", "20 Mbps" to "20"))
+        option("Micrófono", "recMic", listOf("Apagado" to "", "Encendido" to "1"))
+        dialog = AlertDialog.Builder(activity).setTitle("Grabadora")
+            .setView(ScrollView(activity).apply { addView(list) })
             .setPositiveButton("Grabar") { _, _ -> activity.startActivity(Intent(activity, BxRecordActivity::class.java)) }
             .setNeutralButton("Detener") { _, _ ->
                 activity.startService(Intent(activity, BxRecordService::class.java).setAction(BxRecordService.STOP))
-            }.setNegativeButton("Cancelar", null).show()
+            }.setNegativeButton("Cerrar", null).create()
+        dialog.show()
     }
 }

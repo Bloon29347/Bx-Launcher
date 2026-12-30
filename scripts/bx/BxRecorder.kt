@@ -35,8 +35,19 @@ class BxRecordActivity : Activity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
             val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-            startActivityForResult(manager.createScreenCaptureIntent(), 1)
+            if (BxPrefs.get("recMic") == "1" &&
+                checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 2)
+            } else {
+                startActivityForResult(manager.createScreenCaptureIntent(), 1)
+            }
         }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        startActivityForResult(manager.createScreenCaptureIntent(), 1)
     }
 
     @Deprecated("Deprecated in Java")
@@ -85,17 +96,24 @@ class BxRecordService : Service() {
             // The game is landscape: record landscape, 720 pixels high.
             val long = maxOf(metrics.widthPixels, metrics.heightPixels)
             val short = minOf(metrics.widthPixels, metrics.heightPixels)
-            val height = 720
-            val width = (long * height / short) / 16 * 16
+            val height = (BxPrefs.get("recRes").toIntOrNull() ?: 720).coerceAtMost(short) / 16 * 16
+            val width = (if (BxPrefs.get("recShape") == "16:9") height * 16 / 9 else long * height / short) / 16 * 16
+            val mic = useMic()
 
             val media = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
             recorder = media
+            if (mic) media.setAudioSource(MediaRecorder.AudioSource.MIC)
             media.setVideoSource(MediaRecorder.VideoSource.SURFACE)
             media.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             media.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
             media.setVideoSize(width, height)
-            media.setVideoFrameRate(30)
-            media.setVideoEncodingBitRate(6_000_000)
+            media.setVideoFrameRate(BxPrefs.get("recFps").toIntOrNull() ?: 30)
+            media.setVideoEncodingBitRate((BxPrefs.get("recBitrate").toIntOrNull() ?: 8) * 1_000_000)
+            if (mic) {
+                media.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                media.setAudioEncodingBitRate(128_000)
+                media.setAudioSamplingRate(44_100)
+            }
             val name = "Bx_" + System.currentTimeMillis() + ".mp4"
             if (Build.VERSION.SDK_INT >= 29) {
                 val values = ContentValues().apply {
@@ -121,6 +139,9 @@ class BxRecordService : Service() {
         return START_NOT_STICKY
     }
 
+    private fun useMic() = BxPrefs.get("recMic") == "1" &&
+        checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
     private fun showNotification() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.createNotificationChannel(NotificationChannel("bx_record", "Grabación", NotificationManager.IMPORTANCE_LOW))
@@ -129,7 +150,9 @@ class BxRecordService : Service() {
             .setSmallIcon(android.R.drawable.presence_video_online)
             .setContentTitle("Bx está grabando").setContentText("Toca para detener")
             .setContentIntent(stop).setOngoing(true).build()
-        if (Build.VERSION.SDK_INT >= 29) startForeground(7301, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+        if (Build.VERSION.SDK_INT >= 30 && useMic()) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        if (Build.VERSION.SDK_INT >= 29) startForeground(7301, notification, type)
         else startForeground(7301, notification)
     }
 
