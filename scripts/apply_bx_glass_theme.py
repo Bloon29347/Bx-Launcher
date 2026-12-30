@@ -183,3 +183,45 @@ for name, value in {"menu_overlay": "#2EFFFFFF", "background_item": "#1FFFFFFF",
 sub(MAIN / "java/com/movtery/zalithlauncher/setting/AllSettings.kt",
     'BooleanSettingUnit("bxLiquidGlassEnabled", true)', 'BooleanSettingUnit("bxLiquidGlassEnabled", false)')
 print("Bx glass theme applied.")
+
+# Launcher icon: adaptive, with the lettering inside the safe zone.
+B = "M33,36V72M33,36H44C55,36 55,53 44,53H33M44,53C58,53 58,72 44,72H33"
+X = "M63,52L76,72M76,52L63,72"
+STAR = "M70,31C71,37 72,38 78,39C72,40 71,41 70,47C69,41 68,40 62,39C68,38 69,37 70,31Z"
+
+
+def line(data, color, width):
+    return (f'<path android:pathData="{data}" android:strokeColor="{color}" android:strokeWidth="{width}" '
+            'android:strokeLineCap="round" android:strokeLineJoin="round"/>')
+
+
+def icon(name, body):
+    write(RES / f"drawable/{name}.xml",
+          f'<vector {NS} xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" '
+          f'android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">{body}</vector>')
+
+
+def scaled(body):
+    return f'<group android:pivotX="54" android:pivotY="54" android:scaleX="0.9" android:scaleY="0.9">{body}</group>'
+
+
+icon("bx_icon_background",
+     '<path android:pathData="M0,0h108v108h-108z"><aapt:attr name="android:fillColor">'
+     '<gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108" '
+     'android:startColor="#FF9B6BFF" android:centerColor="#FF4C2A99" android:endColor="#FF140C30"/>'
+     '</aapt:attr></path>'
+     f'<path android:pathData="{circle(54, 54, 34)}" android:fillColor="#1AFFFFFF" '
+     'android:strokeColor="#59FFFFFF" android:strokeWidth="1"/>')
+shadow = f'<group android:translateY="2">{line(B, "#FF1A0F3A", 8)}{line(X, "#FF1A0F3A", 7.5)}</group>'
+icon("bx_icon_foreground", scaled(
+    shadow + line(B, "#FFFFFFFF", 8) + line(X, "#FFCDB8FF", 7.5)
+    + f'<path android:pathData="{STAR}" android:fillColor="#FFFFFFFF"/>'))
+icon("bx_icon_monochrome", scaled(
+    line(B, "#FFFFFFFF", 8) + line(X, "#FFFFFFFF", 7.5)
+    + f'<path android:pathData="{STAR}" android:fillColor="#FFFFFFFF"/>'))
+for name in ("ic_launcher", "ic_launcher_round"):
+    write(RES / f"mipmap-anydpi-v26/{name}.xml",
+          f'<adaptive-icon {NS}><background android:drawable="@drawable/bx_icon_background"/>'
+          '<foreground android:drawable="@drawable/bx_icon_foreground"/>'
+          '<monochrome android:drawable="@drawable/bx_icon_monochrome"/></adaptive-icon>')
+print("Bx icon applied.")
