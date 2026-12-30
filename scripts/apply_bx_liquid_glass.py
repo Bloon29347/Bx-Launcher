@@ -61,7 +61,8 @@ import com.movtery.zalithlauncher.setting.AllSettings
  */
 object BxLiquidGlass {
     fun applyToTree(view: View) {
-        if (!AllSettings.bxLiquidGlassEnabled.getValue()) {
+        val night = view.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        if (!AllSettings.bxLiquidGlassEnabled.getValue() || night != android.content.res.Configuration.UI_MODE_NIGHT_YES) {
             restoreTree(view)
             return
         }
@@ -86,6 +87,7 @@ object BxLiquidGlass {
         // Only skin real container surfaces. Never replace text, icons, controls,
         // ripple feedback or custom drawable buttons.
         if (view !is ViewGroup || view.background == null) return
+        if (view.background is android.graphics.drawable.RippleDrawable || view.background is android.graphics.drawable.StateListDrawable) return
         if (view is android.widget.ScrollView || view is android.widget.HorizontalScrollView) return
         if (view.getTag(R.id.bx_glass_original_background) == null) {
             view.setTag(R.id.bx_glass_original_background, view.background)
@@ -199,7 +201,7 @@ replace_once(launcher_settings,
         }
         fun saveAndRefresh(key: String, value: Any) {
             Settings.Manager.put(key, value).save()
-            BxLiquidGlass.applyToTree(requireActivity().window.decorView)
+            BxLiquidGlass.applyToTree(binding.root)
         }
 
         val enabled = Switch(context).apply {
@@ -366,7 +368,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/launcher_menu"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginStart="12dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="12dp"
@@ -374,10 +376,16 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
         android:elevation="12dp"
         android:padding="8dp"
         android:visibility="gone"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/bx_top_bar"
         app:layout_constraintWidth_percent="0.48">
 
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintTop_toTopOf="parent">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -513,6 +521,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
                     android:textSize="14sp" />
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
         </LinearLayout>
+        </ScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
