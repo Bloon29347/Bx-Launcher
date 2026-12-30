@@ -353,7 +353,7 @@ launcher_layout.write_text("""<?xml version="1.0" encoding="utf-8"?>
             android:layout_width="46dp"
             android:layout_height="42dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/version_manager"
+            android:contentDescription="Gestor de versiones"
             android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_setting"
