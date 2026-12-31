@@ -45,6 +45,10 @@ object BxCenter {
                 }
             }
             "game" -> {
+                row("Bx Turbo (FPS y estabilidad)", "Ajusta memoria, Java y gráficos e instala mods de rendimiento. Necesita internet.") {
+                    toast(activity, "Aplicando Bx Turbo…")
+                    BxBoost.run(activity) { info(activity, "Bx Turbo", it) }
+                }
                 row("Modo máximo FPS", "Baja resolución y gráficos para ganar fluidez. Guarda tu configuración anterior.") {
                     info(activity, "Máximo FPS", BxTools.maxFps())
                 }
