@@ -25,12 +25,28 @@ object BxBoost {
         "ferrite-core" to "menos RAM",
         "entityculling" to "no dibuja lo que no se ve",
         "immediatelyfast" to "interfaz y entidades",
-        "krypton" to "red en servidores"
+        "krypton" to "red en servidores",
+        "moreculling" to "bloques ocultos",
+        "ebe" to "cofres y carteles",
+        "badoptimizations" to "micro tirones",
+        "modernfix" to "carga y memoria"
     )
 
     private const val GC = "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:MaxGCPauseMillis=40 " +
         "-XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:G1HeapRegionSize=8M " +
         "-XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC"
+
+    /** Launcher menus at the highest refresh rate of the screen, keeping its resolution. */
+    @JvmStatic
+    @Suppress("DEPRECATION")
+    fun smoothMenus(activity: Activity) {
+        val display = activity.windowManager.defaultDisplay
+        val now = display.mode
+        val best = display.supportedModes
+            .filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
+            .maxByOrNull { it.refreshRate } ?: return
+        activity.window.attributes = activity.window.attributes.apply { preferredDisplayModeId = best.modeId }
+    }
 
     /** Runs on the UI thread; downloads continue in the background and report through done. */
     fun run(activity: Activity, done: (String) -> Unit) {
@@ -129,7 +145,7 @@ object BxBoost {
             if (added.isEmpty()) "No hizo falta añadir mods." else "Mods añadidos:\n• " + added.joinToString("\n• ")
         )
         if (missing.isNotEmpty()) text.append("\n\nSin versión para $minecraft ($loader): ").append(missing.joinToString())
-        text.append("\n\nSi el juego no abre, desactiva primero Sodium en Gestión de mods.")
+        text.append("\n\nSi el juego no abre, desactiva en Gestión de mods los que se acaban de añadir.")
         return text.toString()
     }
 }

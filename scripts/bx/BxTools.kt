@@ -74,7 +74,8 @@ object BxTools {
 
     // ---- Max FPS ----
     fun maxFps(): String {
-        saveProfile("Antes de Máx. FPS")
+        // Keep the first copy: a second tap must not overwrite the original settings.
+        if ("Antes de Máx. FPS" !in profileNames()) saveProfile("Antes de Máx. FPS")
         listOf<Pair<String, Any>>(
             AllSettings.resolutionRatio.key to 70, AllSettings.forceVsync.key to false,
             AllSettings.vsyncInZink.key to false, AllSettings.sustainedPerformance.key to false,
@@ -90,7 +91,9 @@ object BxTools {
         if (!backup.exists()) options.copyTo(backup)
         val wanted = mutableMapOf(
             "renderDistance" to "6", "simulationDistance" to "5", "enableVsync" to "false",
-            "maxFps" to "260", "entityShadows" to "false", "particles" to "2", "mipmapLevels" to "0"
+            "maxFps" to "260", "entityShadows" to "false", "particles" to "2", "mipmapLevels" to "0",
+            "prioritizeChunkUpdates" to "0", "entityDistanceScaling" to "0.75", "biomeBlendRadius" to "0",
+            "renderClouds" to "\"false\"", "ao" to "false", "graphicsMode" to "0", "menuBackgroundBlurriness" to "0"
         )
         val lines = options.readLines().map { line ->
             val key = line.substringBefore(':')

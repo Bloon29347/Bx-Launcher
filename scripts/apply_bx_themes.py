@@ -48,6 +48,7 @@ regex(launcher, r"(protected void onCreate\(Bundle savedInstanceState\) \{\n)",
 # Repaint the wallpaper when coming back from the picker.
 sub(launcher, "        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n",
     "        refreshBackground();\n        com.movtery.zalithlauncher.ui.bx.BxTint.install(this);\n"
+    "        com.movtery.zalithlauncher.ui.bx.BxBoost.smoothMenus(this);\n"
     "        com.movtery.zalithlauncher.ui.bx.BxVideoBackground.attach(this);\n")
 (RES / "values/bx_tint_ids.xml").write_text(
     '<resources>\n    <item name="bx_tint" type="id"/>\n    <item name="bx_tint_listener" type="id"/>\n'
