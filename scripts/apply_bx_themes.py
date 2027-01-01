@@ -130,4 +130,20 @@ text = text.replace('android:layout_margin="6dp"', 'android:layout_marginHorizon
 text = text.replace('android:layout_width="190dp"', 'android:layout_width="170dp"')
 text = text.replace('android:layout_marginStart="208dp"', 'android:layout_marginStart="184dp"')
 settings.write_text(text, encoding="utf-8")
+# ---- Steady camera: a second finger no longer drops a frame or moves the view to another finger ----
+sub(POJAV / "customcontrols/mouse/PointerTracker.java",
+    "if(trackedPointerIndex == -1 || mPointerCount != pointerCount || mColdStart) {",
+    "if(trackedPointerIndex == -1 || mColdStart) {")
+
+# ---- Renderers: a missing or unsupported one falls back instead of leaving the game without any ----
+sub(POJAV / "MainActivity.java",
+    "setCurrentRenderer(this, minecraftVersion.getRenderer(), false);",
+    "setCurrentRenderer(this, minecraftVersion.getRenderer(), true);")
+# Freedreno only works on Adreno and Panfrost only on Mali. Unknown GPUs keep both.
+sub(APP / "renderer/Renderers.kt",
+    "            compatibleRenderers1.add(renderer)\n",
+    "            val gpu = com.movtery.zalithlauncher.ui.bx.BxTools.gpuName()\n"
+    "            if (renderer.getRendererId() == \"gallium_freedreno\" && gpu.contains(\"Mali\", true)) return@forEach\n"
+    "            if (renderer.getRendererId() == \"gallium_panfrost\" && gpu.contains(\"Adreno\", true)) return@forEach\n"
+    "            compatibleRenderers1.add(renderer)\n")
 print("Bx themes applied.")

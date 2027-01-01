@@ -19,7 +19,7 @@ object BxTools {
     // ---- AutoDetect ----
     class Report(val text: String, val ram: Int, val scale: Int)
 
-    private fun gpuName(): String = runCatching {
+    fun gpuName(): String = runCatching {
         val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
         val version = IntArray(2)
         EGL14.eglInitialize(display, version, 0, version, 1)
