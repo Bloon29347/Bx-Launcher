@@ -49,14 +49,14 @@ object BxBoost {
     }
 
     /** Runs on the UI thread; downloads continue in the background and report through done. */
-    fun run(activity: Activity, done: (String) -> Unit) {
+    fun run(activity: Activity, extreme: Boolean, done: (String) -> Unit) {
         // maxFps saves the "Antes de Máx. FPS" profile before anything changes.
-        BxTools.maxFps()
+        BxTools.maxFps(extreme)
         val report = BxTools.detect(activity)
         Settings.Manager.put("allocation", report.ram).save()
         val ownArgs = AllSettings.javaArgs.getValue()
         if (ownArgs.isBlank()) Settings.Manager.put(AllSettings.javaArgs.key, GC).save()
-        val summary = StringBuilder("Memoria: ${report.ram} MB · resolución 70 % · gráficos ligeros.\n")
+        val summary = StringBuilder("Memoria: ${report.ram} MB · resolución ${if (extreme) 50 else 70} % · gráficos ligeros.\n")
         summary.append(if (ownArgs.isBlank()) "Limpieza de memoria de Java optimizada.\n"
             else "No cambié tus argumentos de Java.\n")
 
@@ -73,7 +73,7 @@ object BxBoost {
         val folder = File(version.getGameDir(), "mods")
         val minecraft = info.minecraftVersion
         Thread {
-            val result = runCatching { install(folder, loader, minecraft) }
+            val result = runCatching { install(folder, loader, minecraft, extreme) }
                 .getOrElse { "No se pudieron descargar los mods. Revisa tu internet y vuelve a pulsar." }
             activity.runOnUiThread { if (!activity.isFinishing) done(summary.append('\n').append(result).toString()) }
         }.start()
@@ -99,7 +99,7 @@ object BxBoost {
         return answer.keys().asSequence().map { answer.getJSONObject(it).getString("project_id") }.toMutableSet()
     }
 
-    private fun install(folder: File, loader: String, minecraft: String): String {
+    private fun install(folder: File, loader: String, minecraft: String, extreme: Boolean): String {
         folder.mkdirs()
         val files = folder.listFiles()?.filter { it.isFile }.orEmpty()
         val present = installed(files)
@@ -137,7 +137,9 @@ object BxBoost {
             return true
         }
 
-        mods.forEach { (slug, use) ->
+        // Chunk generation mods change more of the game, so only the extreme mode adds them.
+        val chunkMods = if (extreme) listOf("noisium" to "generar chunks", "c2me-fabric" to "cargar chunks en varios núcleos") else emptyList()
+        (mods + chunkMods).forEach { (slug, use) ->
             if (slug == "sodium" && optifine) return@forEach
             if (!add(slug)) missing.add("$slug ($use)")
         }

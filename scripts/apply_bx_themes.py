@@ -110,4 +110,15 @@ if not n:
     raise SystemExit("version manager: no buttons")
 text = text.replace("@dimen/_32sdp", "@dimen/_22sdp").replace("@dimen/_14sdp", "@dimen/_6sdp")
 manager.write_text(text, encoding="utf-8")
+# Drop-down lists need a solid background, or their text mixes with the screen behind.
+panel("bx_popup", "#FF241C3A", "#FF161126", 16)
+for layout in (RES / "layout").glob("*.xml"):
+    text = layout.read_text(encoding="utf-8")
+    fixed = text.replace('app:spinner_popup_background="@drawable/background_edit_box"',
+                         'app:spinner_popup_background="@drawable/bx_popup"')
+    if fixed != text:
+        layout.write_text(fixed, encoding="utf-8")
+
+# Layouts from forks with a newer version number are read like version 8 ones.
+sub(POJAV / "customcontrols/LayoutConverter.java", "if (version == 8) {", "if (version >= 8) {")
 print("Bx themes applied.")

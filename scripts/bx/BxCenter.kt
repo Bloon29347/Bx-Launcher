@@ -47,7 +47,14 @@ object BxCenter {
             "game" -> {
                 row("Bx Turbo (FPS y estabilidad)", "Ajusta memoria, Java y gráficos e instala mods de rendimiento. Necesita internet.") {
                     toast(activity, "Aplicando Bx Turbo…")
-                    BxBoost.run(activity) { info(activity, "Bx Turbo", it) }
+                    BxBoost.run(activity, false) { info(activity, "Bx Turbo", it) }
+                }
+                row("Bx Turbo Extremo (chunks)", "Resolución 50 %, 4 chunks y mods de carga de chunks. Haz copia de tus mundos antes.") {
+                    toast(activity, "Aplicando Turbo Extremo…")
+                    BxBoost.run(activity, true) { info(activity, "Turbo Extremo", it) }
+                }
+                row("Más renderizadores", "Descargar el plugin MobileGlues. Los plugins instalados aparecen en Renderer.") {
+                    activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/MobileGL-Dev/MobileGlues-release/releases")))
                 }
                 row("Modo máximo FPS", "Baja resolución y gráficos para ganar fluidez. Guarda tu configuración anterior.") {
                     info(activity, "Máximo FPS", BxTools.maxFps())
