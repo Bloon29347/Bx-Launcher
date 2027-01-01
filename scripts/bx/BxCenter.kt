@@ -24,15 +24,43 @@ object BxCenter {
             setBackgroundResource(R.drawable.background_card)
             setPadding(pad, pad, pad, pad)
         }
+        fun dp(value: Int) = (value * activity.resources.displayMetrics.density).toInt()
+        fun round(color: Int) = android.graphics.drawable.GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(12).toFloat()
+        }
+        fun icon(title: String) = listOf(
+            "Turbo" to "⚡", "renderizador" to "🎨", "FPS" to "🚀", "AutoDetect" to "🔍", "QuickSwitch" to "🔁",
+            "SafeLaunch" to "🛡", "Resolución" to "🖥", "Vulkan" to "🌋", "Adreno" to "🔧", "Tema" to "🖼",
+            "Color" to "🎨", "Fondo" to "🌄", "Vídeo" to "🎬", "Título" to "✏", "Grab" to "🎥"
+        ).firstOrNull { title.contains(it.first, true) }?.second ?: "✦"
         fun row(title: String, summary: String, action: () -> Unit) {
-            card.addView(TextView(activity).apply {
-                text = "$title\n$summary"
-                textSize = 13f
-                setTextColor(activity.getColor(R.color.black_or_white))
-                setPadding(pad / 2, pad, pad / 2, pad)
+            val accent = runCatching { android.graphics.Color.parseColor(BxPrefs.get("accent")) }
+                .getOrDefault(android.graphics.Color.rgb(176, 140, 255))
+            val line = LinearLayout(activity).apply {
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setPadding(dp(10), dp(8), dp(12), dp(8))
                 setBackgroundResource(R.drawable.background_item)
                 setOnClickListener { action() }
-            }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = pad / 2 })
+            }
+            fun label(value: String, size: Float, color: Int) = TextView(activity).apply {
+                text = value
+                textSize = size
+                setTextColor(color)
+            }
+            line.addView(label(icon(title), 16f, android.graphics.Color.WHITE).apply {
+                gravity = android.view.Gravity.CENTER
+                background = round(accent and 0x00FFFFFF or (0x66 shl 24))
+            }, LinearLayout.LayoutParams(dp(34), dp(34)))
+            line.addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(10), 0, dp(8), 0)
+                addView(label(title, 13f, activity.getColor(R.color.black_or_white))
+                    .apply { typeface = android.graphics.Typeface.DEFAULT_BOLD })
+                addView(label(summary, 11f, activity.getColor(R.color.black_or_white)).apply { alpha = 0.72f })
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            line.addView(label("›", 22f, accent))
+            card.addView(line, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(4) })
         }
         when (section) {
             "video" -> {

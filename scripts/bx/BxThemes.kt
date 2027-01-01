@@ -45,11 +45,31 @@ object BxThemes {
         })
     }
 
+    /** Greeting and entrance animation for the first screen. */
+    private fun welcome(activity: Activity, root: ViewGroup) {
+        // Posted: the activity writes its own title after this call.
+        root.post {
+            val title = activity.findViewById<android.widget.TextView>(R.id.title_text)
+            title?.text = "✨ Bienvenido a Bx Launcher"
+            val offset = 60 * activity.resources.displayMetrics.density
+            listOf(R.id.title_text to (0f to -offset), R.id.recycler_view to (-offset to 0f),
+                R.id.operate_layout to (offset to 0f)).forEachIndexed { index, (id, from) ->
+                val view = activity.findViewById<android.view.View>(id) ?: return@forEachIndexed
+                view.alpha = 0f
+                view.translationX = from.first
+                view.translationY = from.second
+                view.animate().alpha(1f).translationX(0f).translationY(0f)
+                    .setStartDelay(150L * index).setDuration(600L).start()
+            }
+        }
+    }
+
     /** The first-run install screen uses the same wallpaper, dimmed for reading. */
     @JvmStatic
     fun paintSplash(activity: Activity) {
         val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) ?: return
         val picture = ContextCompat.getDrawable(activity, current().image) ?: return
+        welcome(activity, root)
         root.background = LayerDrawable(arrayOf(picture, ColorDrawable(Color.argb(150, 10, 8, 22))))
     }
 }

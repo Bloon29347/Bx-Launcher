@@ -121,4 +121,13 @@ for layout in (RES / "layout").glob("*.xml"):
 
 # Layouts from forks with a newer version number are read like version 8 ones.
 sub(POJAV / "customcontrols/LayoutConverter.java", "if (version == 8) {", "if (version >= 8) {")
+# Settings: side tabs closer together and a little narrower, so the content gets more room.
+settings = RES / "layout/fragment_settings.xml"
+text = settings.read_text(encoding="utf-8")
+if 'android:layout_margin="6dp"' not in text:
+    raise SystemExit("settings tabs: margin not found")
+text = text.replace('android:layout_margin="6dp"', 'android:layout_marginHorizontal="4dp"\n                android:layout_marginVertical="2dp"')
+text = text.replace('android:layout_width="190dp"', 'android:layout_width="170dp"')
+text = text.replace('android:layout_marginStart="208dp"', 'android:layout_marginStart="184dp"')
+settings.write_text(text, encoding="utf-8")
 print("Bx themes applied.")
