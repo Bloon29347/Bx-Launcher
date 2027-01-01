@@ -60,6 +60,14 @@ view("play_button", remove=["layout_constraintStart_toEndOf", "layout_constraint
      layout_constraintStart_toStartOf="parent")
 
 # Izquierda: vista previa de la skin y botón Customize.
+# ---- Version settings with the new arrangement ----
+shutil.copy(SRC.parent / "bx_layouts/fragment_version_config.xml", RES / "layout/fragment_version_config.xml")
+for name, fill, stroke, radius in (("bx_section", "#B3181230", "#66B59BFF", 20), ("bx_field", "#CC2B2348", "#55FFFFFF", 14),
+                                   ("bx_primary", "#FFB59BFF", "#FFFFFFFF", 16)):
+    (RES / f"drawable/{name}.xml").write_text(
+        f'<shape xmlns:android="http://schemas.android.com/apk/res/android"><corners android:radius="{radius}dp"/>'
+        f'<solid android:color="{fill}"/><stroke android:width="1dp" android:color="{stroke}"/></shape>\n', encoding="utf-8")
+
 SKIN = '''    <LinearLayout
         android:id="@+id/skin_layout"
         android:layout_width="0dp"

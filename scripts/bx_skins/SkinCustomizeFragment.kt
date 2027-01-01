@@ -24,6 +24,7 @@ import com.movtery.zalithlauncher.feature.accounts.AccountType
 import com.movtery.zalithlauncher.feature.accounts.AccountsManager
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.task.TaskExecutors
+import com.movtery.zalithlauncher.ui.bx.BxBoost
 import com.movtery.zalithlauncher.ui.fragment.FragmentWithAnim
 import net.kdt.pojavlaunch.value.MinecraftAccount
 import org.greenrobot.eventbus.EventBus
@@ -35,6 +36,7 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
 
     private var binding: FragmentSkinCustomizeBinding? = null
     private lateinit var pickSkin: ActivityResultLauncher<Array<String>>
+    private lateinit var pickCape: ActivityResultLauncher<Array<String>>
     private var account: MinecraftAccount? = null
     private var skin: Bitmap? = null
     private var slim = false
@@ -46,6 +48,7 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pickSkin = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { upload(it) } }
+        pickCape = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { uploadCape(it) } }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -71,8 +74,11 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
                 else -> R.string.skin_external_note
             }
         )
-        if (!isPremium) b.capesNote.setText(R.string.skin_capes_premium)
-        else refreshProfile()
+        when {
+            isPremium -> refreshProfile()
+            isOffline -> showOfflineCapes()
+            else -> b.capesNote.setText(R.string.skin_capes_premium)
+        }
     }
 
     override fun onDestroyView() {
@@ -82,7 +88,9 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
 
     private fun showModel() {
         val current = skin ?: return
-        binding?.preview?.setModel(current, slim, capes.firstOrNull { it.first.active }?.second)
+        val cape = if (isOffline) account?.let { BitmapFactory.decodeFile(OfflineCosmetics.capeFile(it).absolutePath) }
+        else capes.firstOrNull { it.first.active }?.second
+        binding?.preview?.setModel(current, slim, cape)
     }
 
     /** Runs [work] in the background, then [done] on the UI thread if the screen is still open. */
@@ -156,7 +164,7 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
         val density = resources.displayMetrics.density
         fun dp(value: Int) = (value * density).toInt()
 
-        val row = (b.capeList.getChildAt(b.capeList.childCount - 1) as? LinearLayout)?.takeIf { it.childCount < 2 }
+        val row = (b.capeList.getChildAt(b.capeList.childCount - 1) as? LinearLayout)?.takeIf { it.childCount < 2 && it.tag != "action" }
             ?: LinearLayout(context).also {
                 it.weightSum = 2f
                 b.capeList.addView(it, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -185,6 +193,73 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
         row.addView(card, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
             setMargins(dp(4), dp(4), dp(4), dp(4))
         })
+    }
+
+    private fun showOfflineCapes() {
+        val b = binding ?: return
+        val current = account ?: return
+        val file = OfflineCosmetics.capeFile(current)
+        val worn = BitmapFactory.decodeFile(file.absolutePath)
+        b.capeList.removeAllViews()
+        b.capesNote.text = "Elige una capa o sube tu propio PNG (64×32). La verás tú en mundos y servidores " +
+            "con el mod CustomSkinLoader; los demás jugadores no."
+        addAction("Ver mi skin y capa en el juego") { installSkinMod() }
+        addAction("Subir mi capa (PNG)") { pickCape.launch(arrayOf("image/png")) }
+        addCapeButton(getString(R.string.skin_no_cape), null, worn == null) { wear(null) }
+        OfflineCosmetics.designs.forEach { (name, colors) ->
+            val image = OfflineCosmetics.design(colors)
+            addCapeButton(name, image, worn?.sameAs(image) == true) { wear(image) }
+        }
+    }
+
+    private fun addAction(title: String, onClick: () -> Unit) {
+        val b = binding ?: return
+        val button = TextView(requireContext()).apply {
+            text = title
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            setBackgroundResource(R.drawable.bx_glass_panel)
+            val pad = (12 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad, pad, pad)
+            setOnClickListener { onClick() }
+        }
+        // Wrapped in a row so setBusy can treat every child of the list alike.
+        val row = LinearLayout(requireContext())
+        row.addView(button, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.tag = "action"
+        b.capeList.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    }
+
+    private fun wear(image: Bitmap?) {
+        val current = account ?: return
+        val file = OfflineCosmetics.capeFile(current)
+        if (image == null) file.delete()
+        else {
+            file.parentFile?.mkdirs()
+            file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        OfflineCosmetics.sync(current)
+        showModel()
+        showOfflineCapes()
+        toastSaved()
+    }
+
+    private fun uploadCape(uri: Uri) {
+        val bitmap = context?.contentResolver?.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+        if (bitmap == null || bitmap.width > 1024 || !OfflineCosmetics.isCape(bitmap)) {
+            Toast.makeText(context, "La capa debe ser un PNG de 64×32 (o múltiplo)", Toast.LENGTH_LONG).show()
+        } else wear(bitmap)
+    }
+
+    private fun installSkinMod() {
+        val current = account ?: return
+        val activity = activity ?: return
+        if (!OfflineCosmetics.sync(current)) {
+            Toast.makeText(activity, "Primero selecciona una versión", Toast.LENGTH_LONG).show()
+            return
+        }
+        Toast.makeText(activity, "Instalando CustomSkinLoader…", Toast.LENGTH_SHORT).show()
+        BxBoost.skinMod(activity) { Toast.makeText(activity, it, Toast.LENGTH_LONG).show() }
     }
 
     private fun equip(capeId: String?) {
@@ -221,6 +296,10 @@ class SkinCustomizeFragment : FragmentWithAnim(R.layout.fragment_skin_customize)
             skin = image
             slim = if (isPremium) useSlim else SkinPreviewLoader.isSlim(image)
             showModel()
+            if (isOffline) {
+                account?.let { OfflineCosmetics.sync(it) }
+                showOfflineCapes()
+            }
             toastSaved()
             // refreshes the avatar shown in the launcher
             EventBus.getDefault().post(AccountUpdateEvent())

@@ -32,7 +32,9 @@ object SkinPreviewLoader {
     fun load(view: SkinModelView) {
         val account = AccountsManager.currentAccount
         val local = localSkin(view.context, account)
-        view.setModel(local, isSlim(local), null)
+        val ownCape = account?.takeIf { it.accountType == AccountType.LOCAL.type }
+            ?.let { BitmapFactory.decodeFile(OfflineCosmetics.capeFile(it).absolutePath) }
+        view.setModel(local, isSlim(local), ownCape)
         if (account == null || account.accountType != AccountType.MICROSOFT.type) return
 
         val id = account.uniqueUUID

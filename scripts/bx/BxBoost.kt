@@ -48,6 +48,28 @@ object BxBoost {
         activity.window.attributes = activity.window.attributes.apply { preferredDisplayModeId = best.modeId }
     }
 
+    /** Installs CustomSkinLoader in the selected version, so local skins and capes show in game. */
+    fun skinMod(activity: Activity, done: (String) -> Unit) {
+        val version = VersionsManager.getCurrentVersion()
+        val info = version?.getVersionInfo()
+        val loaders = info?.loaderInfo?.map { it.name.lowercase() }.orEmpty()
+        val loader = listOf("neoforge", "fabric", "quilt", "forge").firstOrNull { wanted ->
+            loaders.any { it.startsWith(wanted) }
+        }
+        if (version == null || info == null || loader == null) {
+            done("Selecciona una versión con Fabric o Forge.")
+            return
+        }
+        val folder = File(version.getGameDir(), "mods")
+        val minecraft = info.minecraftVersion
+        Thread {
+            val result = runCatching {
+                install(folder, loader, minecraft, false, listOf("customskinloader" to "skins y capas"))
+            }.getOrElse { "No se pudo descargar CustomSkinLoader. Revisa tu internet." }
+            activity.runOnUiThread { if (!activity.isFinishing) done(result) }
+        }.start()
+    }
+
     /** Runs on the UI thread; downloads continue in the background and report through done. */
     fun run(activity: Activity, extreme: Boolean, done: (String) -> Unit) {
         // maxFps saves the "Antes de Máx. FPS" profile before anything changes.
@@ -99,7 +121,8 @@ object BxBoost {
         return answer.keys().asSequence().map { answer.getJSONObject(it).getString("project_id") }.toMutableSet()
     }
 
-    private fun install(folder: File, loader: String, minecraft: String, extreme: Boolean): String {
+    private fun install(folder: File, loader: String, minecraft: String, extreme: Boolean,
+                        only: List<Pair<String, String>>? = null): String {
         folder.mkdirs()
         val files = folder.listFiles()?.filter { it.isFile }.orEmpty()
         val present = installed(files)
@@ -139,7 +162,7 @@ object BxBoost {
 
         // Chunk generation mods change more of the game, so only the extreme mode adds them.
         val chunkMods = if (extreme) listOf("noisium" to "generar chunks", "c2me-fabric" to "cargar chunks en varios núcleos") else emptyList()
-        (mods + chunkMods).forEach { (slug, use) ->
+        (only ?: (mods + chunkMods)).forEach { (slug, use) ->
             if (slug == "sodium" && optifine) return@forEach
             if (!add(slug)) missing.add("$slug ($use)")
         }

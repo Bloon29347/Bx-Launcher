@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+<LinearLayout android:id="@+id/operate_layout" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="23" android:background="@drawable/bx_section" android:orientation="vertical" android:gravity="center_horizontal" android:padding="10dp">
+<View android:id="@+id/shadowView" android:layout_width="0dp" android:layout_height="0dp" />
+<LinearLayout android:id="@+id/operate_main_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_horizontal" android:orientation="vertical">
+<com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout android:id="@+id/icon_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+<ImageView android:id="@+id/icon" android:layout_width="64dp" android:layout_height="64dp" android:padding="4dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:background="@drawable/background_icon_edit" android:src="@drawable/ic_edit" app:layout_constraintBottom_toBottomOf="@+id/icon" app:layout_constraintEnd_toEndOf="@+id/icon" />
+</com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout>
+<ImageView android:id="@+id/icon_reset" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginTop="8dp" android:src="@drawable/ic_reset" />
+<View android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+<com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/save_button" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bx_primary" android:text="@string/generic_save" android:textColor="#FF160D2B" android:textStyle="bold" />
+<com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/cancel_button" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp" android:background="@drawable/bx_field" android:text="@android:string/cancel" />
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout android:id="@+id/editor_layout" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="10dp" android:layout_weight="77" android:orientation="vertical">
+<ScrollView android:id="@+id/scrollView3" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:background="@drawable/bx_section" android:orientation="vertical" android:padding="14dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="🎮  Gráficos y Java" android:textColor="@color/primary_text" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:id="@+id/renderer_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_renderer_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<com.skydoves.powerspinner.PowerSpinnerView android:id="@+id/renderer_spinner" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:gravity="center_vertical" android:padding="12dp" android:textSize="12sp" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="46dp" app:spinner_popup_background="@drawable/bx_popup" app:spinner_popup_max_height="@dimen/_240sdp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/driver_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_driver_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<com.skydoves.powerspinner.PowerSpinnerView android:id="@+id/driver_spinner" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:gravity="center_vertical" android:padding="12dp" android:textSize="12sp" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="46dp" app:spinner_popup_background="@drawable/bx_popup" app:spinner_popup_max_height="@dimen/_240sdp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:id="@+id/runtime_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/multirt_config_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<com.skydoves.powerspinner.PowerSpinnerView android:id="@+id/runtime_spinner" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:gravity="center_vertical" android:padding="12dp" android:textSize="12sp" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="46dp" app:spinner_popup_background="@drawable/bx_popup" app:spinner_popup_max_height="@dimen/_240sdp" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:background="@drawable/bx_section" android:orientation="vertical" android:padding="14dp">
+<TextView android:id="@+id/version_settings_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_category_version" android:textColor="@color/primary_text" android:textSize="15sp" android:textStyle="bold"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/isolation_type_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_version_isolation_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<com.skydoves.powerspinner.PowerSpinnerView android:id="@+id/isolation_type" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:gravity="center_vertical" android:padding="12dp" android:textSize="12sp" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="46dp" app:spinner_popup_background="@drawable/bx_popup" app:spinner_popup_max_height="@dimen/_240sdp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:id="@+id/control_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/pedit_control" android:textColor="@color/primary_text" android:textSize="12sp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal">
+<com.movtery.zalithlauncher.ui.view.AnimTextView android:id="@+id/control_name" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bx_field" android:gravity="center_vertical" android:hint="@string/pedit_default" android:paddingHorizontal="12dp" android:singleLine="true" android:textSize="12sp" />
+<com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/reset_control" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="6dp" android:minWidth="0dp" android:text="@string/generic_reset" android:textSize="11sp" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:id="@+id/custom_path_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/custom_path_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/pedit_custom_path" android:textColor="@color/primary_text" android:textSize="12sp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal">
+<com.movtery.zalithlauncher.ui.view.AnimTextView android:id="@+id/custom_path" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bx_field" android:gravity="center_vertical" android:hint="./.minecraft" android:paddingHorizontal="12dp" android:singleLine="true" android:textSize="12sp" />
+<com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/reset_custom_path" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="6dp" android:minWidth="0dp" android:text="@string/generic_reset" android:textSize="11sp" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:background="@drawable/bx_section" android:orientation="vertical" android:padding="14dp">
+<TextView android:id="@+id/game_settings_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_category_game" android:textColor="@color/primary_text" android:textSize="15sp" android:textStyle="bold"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/custom_info_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_version_custom_info_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<TextView android:id="@+id/custom_info_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_version_custom_info_desc" android:textColor="@color/primary_text" android:textSize="10sp" />
+<com.movtery.zalithlauncher.ui.view.AnimEditText android:id="@+id/custom_info_edit" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:hint="@string/pedit_default" android:inputType="text" android:padding="12dp" android:textSize="12sp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:id="@+id/jvm_args_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_java_args_title" android:textColor="@color/primary_text" android:textSize="12sp" />
+<TextView android:id="@+id/jvm_args_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_java_args_desc" android:textColor="@color/primary_text" android:textSize="10sp" />
+<com.movtery.zalithlauncher.ui.view.AnimEditText android:id="@+id/jvm_args_edit" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bx_field" android:hint="@string/pedit_default" android:inputType="text" android:padding="12dp" android:textSize="12sp" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
+</LinearLayout>
+</LinearLayout>
