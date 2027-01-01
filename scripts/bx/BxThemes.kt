@@ -46,9 +46,9 @@ object BxThemes {
     }
 
     /** Greeting and entrance animation for the first screen. */
-    private fun welcome(activity: Activity, root: ViewGroup) {
+    private fun welcome(activity: Activity) {
         // Posted: the activity writes its own title after this call.
-        root.post {
+        activity.window.decorView.post {
             val title = activity.findViewById<android.widget.TextView>(R.id.title_text)
             title?.text = "✨ Bienvenido a Bx Launcher"
             val offset = 60 * activity.resources.displayMetrics.density
@@ -69,7 +69,7 @@ object BxThemes {
     fun paintSplash(activity: Activity) {
         val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) ?: return
         val picture = ContextCompat.getDrawable(activity, current().image) ?: return
-        welcome(activity, root)
+        welcome(activity)
         root.background = LayerDrawable(arrayOf(picture, ColorDrawable(Color.argb(150, 10, 8, 22))))
     }
 }
